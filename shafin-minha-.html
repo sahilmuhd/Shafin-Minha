@@ -1,0 +1,3313 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Shafin & Minha — Save The Date</title>
+<meta name="description" content="Join us as we begin our forever. Shafin & Minha, Sunday 26th July 2026, Atland Convention Center, Ayikkarapedi.">
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;0,600;1,400&family=Cinzel:wght@400;500;600;700&family=Poppins:wght@200;300;400;500;600&family=Great+Vibes&family=Allura&display=swap" rel="stylesheet">
+
+<style>
+  :root{
+    --bg:#F9F8F6;
+    --gold:#B39459;
+    --gold-2:#C8A878;
+    --pink:#F5C6CB;
+    --purple:#B86BA9;
+    --purple-dark:#87497A;
+    --leaf:#6D7C61;
+    --text:#2E2E2E;
+    --paper: #FFFFFF;
+    --shadow: 0 20px 60px -20px rgba(135,73,122,0.25);
+    --shadow-soft: 0 14px 40px -18px rgba(135,73,122,.20);
+    --shadow-lift: 0 30px 70px -22px rgba(135,73,122,.32);
+    --glass: linear-gradient(160deg,rgba(255,255,255,.92),rgba(255,251,244,.72));
+    --card-border: 1px solid rgba(179,148,89,.22);
+    --ease: cubic-bezier(.22,1,.36,1);
+  }
+
+  *{margin:0;padding:0;box-sizing:border-box;}
+  html{scroll-behavior:smooth;}
+  body{
+    background:var(--bg);
+    color:var(--text);
+    font-family:'Poppins',sans-serif;
+    font-weight:300;
+    overflow-x:hidden;
+    -webkit-font-smoothing:antialiased;
+  }
+  ::selection{background:var(--pink);color:var(--purple-dark);}
+  body::before{
+    content:'';position:fixed;inset:0;z-index:1;pointer-events:none;opacity:.5;mix-blend-mode:multiply;
+    background-image:url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='180' height='180'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='2' stitchTiles='stitch'/><feColorMatrix type='matrix' values='0 0 0 0 0  0 0 0 0 0  0 0 0 0 0  0 0 0 0.035 0'/></filter><rect width='100%25' height='100%25' filter='url(%23n)'/></svg>");
+  }
+
+  h1,h2,h3,h4{font-family:'Cormorant Garamond',serif;font-weight:500;color:var(--text);letter-spacing:.02em;}
+  .cinzel{font-family:'Cinzel',serif;}
+  .script{font-family:'Great Vibes',cursive;font-weight:400;}
+  .script-alt{font-family:'Allura',cursive;font-weight:400;}
+  a{text-decoration:none;color:inherit;}
+  img{max-width:100%;display:block;}
+  button{font-family:inherit;cursor:pointer;border:none;background:none;}
+
+  .container{max-width:1180px;margin:0 auto;padding:0 32px;position:relative;z-index:2;}
+  @media(max-width:600px){.container{padding:0 20px;}}
+
+  /* ---------- scroll progress ---------- */
+  #progress{position:fixed;top:0;left:0;height:3px;background:linear-gradient(90deg,var(--gold),var(--purple));z-index:9999;width:0%;transition:width .1s linear;}
+
+  /* ---------- loader ---------- */
+  #loader{
+    position:fixed;inset:0;z-index:10000;background:var(--bg);
+    display:flex;align-items:center;justify-content:center;flex-direction:column;gap:18px;
+    transition:opacity 1s var(--ease), visibility 1s var(--ease);
+  }
+  #loader.hidden{opacity:0;visibility:hidden;pointer-events:none;}
+  .loader-ring{position:relative;width:120px;height:120px;}
+  .loader-ring svg{width:100%;height:100%;transform:rotate(-90deg);}
+  .loader-ring circle{fill:none;stroke-width:1.4;}
+  .loader-ring .bg-c{stroke:#e9e2d5;}
+  .loader-ring .fg-c{stroke:var(--gold);stroke-linecap:round;stroke-dasharray:326;stroke-dashoffset:326;animation:loadDraw 1.8s var(--ease) forwards;}
+  @keyframes loadDraw{to{stroke-dashoffset:40;}}
+  .loader-monogram{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;font-family:'Cinzel',serif;font-size:26px;letter-spacing:3px;color:var(--purple-dark);}
+  .loader-label{font-family:'Cormorant Garamond',serif;font-style:italic;font-size:15px;letter-spacing:3px;color:var(--gold);text-transform:uppercase;}
+
+  /* ---------- floating petals ---------- */
+  #petals{position:fixed;inset:0;pointer-events:none;z-index:5;overflow:hidden;}
+  .petal{position:absolute;top:-40px;opacity:.75;will-change:transform;}
+
+  /* ---------- navbar ---------- */
+  header{
+    position:fixed;top:0;left:0;right:0;z-index:1000;
+    padding:22px 0;transition:all .5s var(--ease);
+  }
+  header.solid{
+    background:rgba(249,248,246,0.88);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);
+    box-shadow:0 8px 30px -18px rgba(46,46,46,.25);padding:14px 0;
+  }
+  .nav-inner{display:flex;align-items:center;justify-content:space-between;}
+  .logo{font-family:'Cinzel',serif;font-size:19px;letter-spacing:3px;color:var(--purple-dark);}
+  .logo span{color:var(--gold);}
+  nav ul{list-style:none;display:flex;gap:38px;}
+  nav a{font-size:12.5px;letter-spacing:2px;text-transform:uppercase;color:var(--text);position:relative;padding-bottom:4px;}
+  nav a::after{content:'';position:absolute;left:0;bottom:0;width:0;height:1px;background:var(--gold);transition:width .35s var(--ease);}
+  nav a:hover::after{width:100%;}
+  .burger{display:none;flex-direction:column;gap:5px;z-index:1200;}
+  .burger span{width:24px;height:1px;background:var(--purple-dark);display:block;}
+  @media(max-width:860px){
+    nav{position:fixed;top:0;right:-100%;width:78%;max-width:320px;height:100vh;background:var(--paper);
+      display:flex;align-items:center;justify-content:center;transition:right .5s var(--ease);box-shadow:-20px 0 60px rgba(0,0,0,.08);}
+    nav.open{right:0;}
+    nav ul{flex-direction:column;text-align:center;gap:28px;}
+    .burger{display:flex;}
+  }
+
+  /* ---------- section shell ---------- */
+  section{position:relative;padding:150px 0;overflow:hidden;isolation:isolate;}
+  section::before{content:'';position:absolute;inset:0;z-index:-1;pointer-events:none;}
+  @media(max-width:700px){section{padding:100px 0;}}
+  .eyebrow{
+    font-family:'Great Vibes',cursive;font-size:32px;color:var(--purple);display:block;margin-bottom:6px;
+  }
+  .section-title{font-size:clamp(34px,5vw,50px);font-weight:500;letter-spacing:.015em;}
+  .section-head{text-align:center;margin-bottom:86px;}
+  .divider{width:120px;height:20px;margin:26px auto 0;position:relative;display:flex;align-items:center;justify-content:center;}
+  .divider svg{width:100%;height:100%;overflow:visible;}
+  .divider .dv-line{stroke:var(--gold-2);stroke-width:1;}
+  .divider .dv-leaf{fill:var(--leaf);opacity:.55;}
+  .divider .dv-dot{fill:var(--gold);}
+
+  .sect-sep{position:absolute;left:0;right:0;bottom:-1px;height:70px;z-index:2;pointer-events:none;}
+  .sect-sep svg{width:100%;height:100%;display:block;}
+
+  .reveal{opacity:0;transform:translateY(36px);transition:opacity .9s var(--ease), transform .9s var(--ease);}
+  .reveal.left{transform:translateX(-46px);}
+  .reveal.right{transform:translateX(46px);}
+  .reveal.scale{transform:scale(.92);}
+  .reveal.in{opacity:1;transform:translate(0,0) scale(1);}
+
+  .couple-grid .reveal:nth-child(1){transition-delay:0s;}
+  .details-grid .reveal{transition-delay:.05s;}
+  .family-grid .reveal:nth-child(1){transition-delay:0s;}
+  .family-grid .reveal:nth-child(2){transition-delay:.08s;}
+  .family-grid .reveal:nth-child(3){transition-delay:.16s;}
+  .family-grid .reveal:nth-child(4){transition-delay:.24s;}
+  .timeline .reveal:nth-child(2){transition-delay:0s;}
+  .timeline .reveal:nth-child(3){transition-delay:.1s;}
+  .timeline .reveal:nth-child(4){transition-delay:.2s;}
+  .timeline .reveal:nth-child(5){transition-delay:.3s;}
+
+  /* ---------- watercolor decorative blobs (reused) ---------- */
+  .blob{position:absolute;border-radius:50%;filter:blur(60px);opacity:.35;pointer-events:none;z-index:0;}
+
+  /* ---------- per-section watercolor washes ---------- */
+  #countdown::before{background:
+    radial-gradient(ellipse 50% 60% at 85% 0%, rgba(179,148,89,.14), transparent 65%),
+    radial-gradient(ellipse 45% 50% at 8% 100%, rgba(184,107,169,.10), transparent 65%);}
+  #couple::before{background:
+    radial-gradient(ellipse 55% 55% at 0% 15%, rgba(245,198,203,.35), transparent 62%),
+    radial-gradient(ellipse 55% 55% at 100% 85%, rgba(184,107,169,.18), transparent 62%);}
+  #story::before{background:
+    radial-gradient(ellipse 60% 40% at 50% 0%, rgba(179,148,89,.12), transparent 60%),
+    linear-gradient(180deg, rgba(245,198,203,.10), transparent 40%, transparent 60%, rgba(109,124,97,.07));}
+  #wedding::before{background:
+    radial-gradient(ellipse 50% 60% at 100% 0%, rgba(245,198,203,.28), transparent 65%),
+    radial-gradient(ellipse 45% 45% at 0% 100%, rgba(179,148,89,.16), transparent 60%);}
+  #family::before{background:
+    radial-gradient(ellipse 55% 45% at 50% 0%, rgba(109,124,97,.10), transparent 60%),
+    radial-gradient(ellipse 40% 50% at 90% 100%, rgba(179,148,89,.14), transparent 60%);}
+  #rsvp::before{background:
+    radial-gradient(ellipse 60% 55% at 10% 10%, rgba(184,107,169,.16), transparent 62%),
+    radial-gradient(ellipse 45% 45% at 95% 90%, rgba(245,198,203,.30), transparent 60%);}
+  #location::before{background:
+    radial-gradient(ellipse 50% 45% at 100% 10%, rgba(179,148,89,.16), transparent 60%),
+    radial-gradient(ellipse 45% 40% at 0% 95%, rgba(184,107,169,.12), transparent 60%);}
+
+  /* ================= HERO ================= */
+  #hero{
+    height:100vh;min-height:640px;position:relative;display:flex;align-items:center;justify-content:center;
+    overflow:hidden;text-align:center;
+  }
+  #hero-bg{
+    position:absolute;inset:-6%;
+    background:
+      radial-gradient(ellipse 60% 45% at 12% 8%, rgba(184,107,169,.28), transparent 60%),
+      radial-gradient(ellipse 55% 40% at 92% 4%, rgba(135,73,122,.30), transparent 60%),
+      radial-gradient(ellipse 60% 50% at 6% 96%, rgba(184,107,169,.30), transparent 60%),
+      radial-gradient(ellipse 55% 45% at 96% 100%, rgba(245,198,203,.55), transparent 60%),
+      var(--bg);
+    animation:heroZoom 22s ease-in-out infinite alternate;
+  }
+  .hero-wash-2{
+    position:absolute;inset:-6%;z-index:0;pointer-events:none;mix-blend-mode:multiply;opacity:.8;
+    background:
+      radial-gradient(ellipse 40% 30% at 30% 25%, rgba(179,148,89,.16), transparent 65%),
+      radial-gradient(ellipse 35% 35% at 75% 70%, rgba(109,124,97,.10), transparent 65%),
+      radial-gradient(ellipse 50% 25% at 60% 12%, rgba(245,198,203,.30), transparent 65%);
+    animation:heroDrift 30s ease-in-out infinite alternate;
+  }
+  @keyframes heroZoom{from{transform:scale(1);}to{transform:scale(1.08);}}
+  @keyframes heroDrift{from{transform:translate(0,0) scale(1.03);}to{transform:translate(-1.5%,1.5%) scale(1.1);}}
+  .hero-texture{
+    position:absolute;inset:0;z-index:1;pointer-events:none;opacity:.6;mix-blend-mode:overlay;
+    background-image:url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='240' height='240'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='2'/><feColorMatrix type='matrix' values='0 0 0 0 1  0 0 0 0 1  0 0 0 0 1  0 0 0 0.05 0'/></filter><rect width='100%25' height='100%25' filter='url(%23n)'/></svg>");
+  }
+  .hero-frame{position:absolute;inset:26px;border:1px solid rgba(179,148,89,.45);pointer-events:none;z-index:2;}
+  .hero-frame::before{content:'';position:absolute;inset:8px;border:1px solid rgba(179,148,89,.22);pointer-events:none;}
+  @media(max-width:700px){.hero-frame{inset:14px;}}
+  .corner-floral{position:absolute;width:240px;opacity:.92;z-index:1;filter:drop-shadow(0 6px 18px rgba(135,73,122,.12));}
+  .corner-floral.tl{top:0;left:0;}
+  .corner-floral.br{bottom:0;right:0;transform:rotate(180deg);}
+  @media(max-width:700px){.corner-floral{width:150px;}}
+
+  .hero-particles{position:absolute;inset:0;z-index:2;pointer-events:none;overflow:hidden;}
+  .h-particle{position:absolute;border-radius:50%;background:radial-gradient(circle,var(--gold-2),transparent 70%);opacity:0;animation:hpFloat linear infinite;}
+  @keyframes hpFloat{
+    0%{opacity:0;transform:translateY(0) scale(.6);}
+    12%{opacity:.55;}
+    88%{opacity:.4;}
+    100%{opacity:0;transform:translateY(-120px) scale(1.1);}
+  }
+
+  .hero-inner{position:relative;z-index:3;padding:0 24px;}
+  .hero-eyebrow{font-family:'Allura',cursive;font-size:clamp(30px,5vw,44px);color:var(--purple-dark);letter-spacing:1px;}
+  .hero-glow{position:absolute;left:50%;top:50%;width:min(720px,90vw);height:340px;transform:translate(-50%,-52%);
+    background:radial-gradient(ellipse closest-side, rgba(200,168,120,.38), rgba(200,168,120,.12) 55%, transparent 75%);
+    filter:blur(6px);z-index:0;pointer-events:none;animation:glowPulse 6s ease-in-out infinite;}
+  @keyframes glowPulse{0%,100%{opacity:.75;}50%{opacity:1;}}
+  .hero-names{
+    position:relative;z-index:1;
+    font-family:'Cormorant Garamond',serif;font-weight:500;
+    font-size:clamp(58px,12vw,148px);line-height:1;color:var(--text);margin:16px 0;letter-spacing:.015em;
+    text-shadow:0 2px 34px rgba(200,168,120,.35);
+  }
+  .hero-amp{font-family:'Great Vibes',cursive;color:var(--gold);font-size:clamp(34px,6vw,64px);display:block;margin:6px 0;}
+  .hero-date{font-family:'Cinzel',serif;letter-spacing:4.5px;font-size:14px;color:var(--purple-dark);margin-top:22px;}
+  .hero-venue{font-size:12px;letter-spacing:2.2px;text-transform:uppercase;color:#8a8a8a;margin-top:12px;}
+
+  .hero-count{display:flex;justify-content:center;gap:18px;margin-top:52px;flex-wrap:wrap;}
+  .hc-item{width:76px;}
+  .hc-num{font-family:'Cormorant Garamond',serif;font-size:32px;color:var(--purple-dark);}
+  .hc-label{font-size:9px;letter-spacing:2px;text-transform:uppercase;color:var(--gold);margin-top:2px;}
+
+  .scroll-ind{position:absolute;bottom:32px;left:50%;transform:translateX(-50%);z-index:4;display:flex;flex-direction:column;align-items:center;gap:8px;}
+  .scroll-ind span{font-size:9px;letter-spacing:3px;text-transform:uppercase;color:var(--purple-dark);}
+  .scroll-line{width:1px;height:34px;background:linear-gradient(var(--gold),transparent);animation:scrollLine 1.8s ease-in-out infinite;}
+  @keyframes scrollLine{0%{transform:scaleY(0);transform-origin:top;}50%{transform:scaleY(1);transform-origin:top;}51%{transform-origin:bottom;}100%{transform:scaleY(0);transform-origin:bottom;}}
+
+  /* ================= COUNTDOWN SECTION ================= */
+  #countdown{text-align:center;}
+  .count-grid{display:flex;justify-content:center;gap:38px;flex-wrap:wrap;margin-top:14px;}
+  .count-card{
+    width:156px;height:156px;border-radius:50%;
+    display:flex;flex-direction:column;align-items:center;justify-content:center;
+    background:var(--glass);box-shadow:var(--shadow-soft);position:relative;
+    transition:transform .5s var(--ease), box-shadow .5s var(--ease);
+  }
+  .count-card:hover{transform:translateY(-6px);box-shadow:var(--shadow-lift);}
+  .count-card::before{
+    content:'';position:absolute;inset:-6px;border-radius:50%;padding:1px;
+    background:conic-gradient(from 0deg, var(--gold-2), transparent 30%, var(--gold) 55%, transparent 80%, var(--gold-2));
+    -webkit-mask:linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0);
+    -webkit-mask-composite:xor; mask-composite:exclude;
+    animation:ringSpin 10s linear infinite; opacity:.75;
+  }
+  .count-card::after{
+    content:'';position:absolute;inset:9px;border:1px solid var(--gold-2);border-radius:50%;
+    box-shadow:inset 0 0 18px rgba(200,168,120,.18);
+  }
+  @keyframes ringSpin{to{transform:rotate(360deg);}}
+  .count-num{font-family:'Cormorant Garamond',serif;font-size:46px;color:var(--purple-dark);font-weight:500;}
+  .count-label{font-size:10px;letter-spacing:2.5px;text-transform:uppercase;color:var(--gold);margin-top:4px;}
+  @media(max-width:600px){.count-card{width:112px;height:112px;}.count-num{font-size:32px;}}
+
+  /* ================= BRIDE & GROOM ================= */
+  .couple-grid{display:grid;grid-template-columns:1fr auto 1fr;gap:40px;align-items:center;}
+  @media(max-width:760px){.couple-grid{grid-template-columns:1fr;gap:56px;}}
+  .couple-card{text-align:center;position:relative;padding:28px 20px;transition:transform .5s var(--ease);}
+  .couple-card:hover{transform:translateY(-10px);}
+  .couple-card:hover .portrait::before{opacity:1;transform:scale(1.04);}
+  .portrait{
+    width:190px;height:190px;border-radius:50%;margin:0 auto 30px;position:relative;
+    background:radial-gradient(circle at 35% 30%, #fbf3e6, #f3e7d8 55%, #efd9e2 100%);
+    display:flex;align-items:center;justify-content:center;box-shadow:var(--shadow-soft);
+  }
+  .portrait::before{content:'';position:absolute;inset:-11px;border-radius:50%;padding:1.5px;
+    background:conic-gradient(from 120deg, var(--gold-2), var(--gold), var(--purple), var(--gold-2));
+    -webkit-mask:linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0);
+    -webkit-mask-composite:xor; mask-composite:exclude; opacity:.85; transition:all .6s var(--ease);}
+  .portrait::after{content:'';position:absolute;inset:-20px;border:1px dashed rgba(179,148,89,.4);border-radius:50%;}
+  .portrait svg{width:70px;height:70px;opacity:.55;}
+  .monogram-wrap{position:relative;width:100%;height:100%;display:flex;align-items:center;justify-content:center;}
+  .monogram-wrap .m-petals{position:absolute;inset:0;}
+  .monogram-letter{position:relative;z-index:1;font-family:'Great Vibes',cursive;font-size:76px;color:var(--purple-dark);
+    text-shadow:0 2px 14px rgba(200,168,120,.35);}
+  .couple-name{font-size:34px;color:var(--purple-dark);}
+  .couple-role{font-size:11px;letter-spacing:2px;text-transform:uppercase;color:var(--gold);margin:6px 0 14px;}
+  .couple-meta{font-size:13.5px;color:#6a6a6a;line-height:1.9;}
+  .couple-divider{display:flex;flex-direction:column;align-items:center;gap:10px;}
+  .couple-divider .amp{font-family:'Great Vibes',cursive;font-size:52px;color:var(--gold);}
+  .couple-divider .line{width:1px;height:70px;background:linear-gradient(var(--gold-2),transparent);}
+  @media(max-width:760px){.couple-divider .line{display:none;}}
+
+  /* ================= STORY TIMELINE ================= */
+  .timeline{display:flex;gap:0;position:relative;overflow-x:auto;padding:20px 0 30px;scrollbar-width:none;}
+  .timeline::-webkit-scrollbar{display:none;}
+  .t-item{flex:0 0 250px;text-align:center;position:relative;padding:0 18px;}
+  .t-line{position:absolute;top:46px;left:0;right:0;height:1px;
+    background:linear-gradient(90deg, transparent, var(--gold-2) 8%, var(--gold) 50%, var(--gold-2) 92%, transparent);
+    z-index:0;}
+  .t-icon{
+    width:70px;height:70px;border-radius:50%;background:var(--glass);box-shadow:var(--shadow-soft);
+    display:flex;align-items:center;justify-content:center;margin:0 auto 24px;position:relative;z-index:1;font-size:24px;
+    border:1px solid var(--gold-2);transition:transform .5s var(--ease), box-shadow .5s var(--ease);
+  }
+  .t-icon::before{content:'';position:absolute;inset:-7px;border-radius:50%;border:1px dashed rgba(179,148,89,.35);}
+  .t-item:hover .t-icon{transform:scale(1.08);box-shadow:var(--shadow-lift);}
+  .t-year{font-family:'Cinzel',serif;font-size:11px;letter-spacing:2.5px;color:var(--gold);margin-bottom:8px;}
+  .t-title{font-size:23px;color:var(--purple-dark);margin-bottom:8px;}
+  .t-desc{font-size:12.5px;color:#7a7a7a;line-height:1.8;padding:0 6px;}
+
+  /* ================= WEDDING DETAILS ================= */
+  .details-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:30px;}
+  @media(max-width:760px){.details-grid{grid-template-columns:1fr;}}
+  .detail-card{
+    background:var(--glass);border-radius:14px;padding:50px 42px;box-shadow:var(--shadow-soft);
+    position:relative;overflow:hidden;border:var(--card-border);
+    transition:transform .5s var(--ease), box-shadow .5s var(--ease);
+  }
+  .detail-card:hover{transform:translateY(-6px);box-shadow:var(--shadow-lift);}
+  .detail-card::after{content:'';position:absolute;top:-40px;right:-40px;width:150px;height:150px;
+    background:radial-gradient(circle,rgba(197,168,120,.20),transparent 70%);}
+  .detail-card::before{content:'';position:absolute;bottom:-50px;left:-50px;width:170px;height:170px;
+    background:radial-gradient(circle,rgba(184,107,169,.10),transparent 70%);}
+  .detail-tag{font-family:'Allura',cursive;font-size:27px;color:var(--purple);}
+  .detail-title{font-size:29px;margin:4px 0 24px;color:var(--purple-dark);}
+  .detail-row{display:flex;gap:16px;align-items:center;margin-bottom:18px;font-size:13.5px;color:#5c5c5c;}
+  .detail-row .di{width:34px;height:34px;flex:none;border-radius:50%;background:rgba(200,168,120,.14);
+    border:1px solid rgba(179,148,89,.3);display:flex;align-items:center;justify-content:center;}
+  .detail-row svg{width:16px;height:16px;flex:none;color:var(--gold);}
+  .detail-btns{display:flex;gap:14px;margin-top:30px;flex-wrap:wrap;}
+
+  .btn-outline{
+    border:1px solid var(--gold);color:var(--gold);padding:12px 26px;border-radius:30px;
+    font-size:11px;letter-spacing:2px;text-transform:uppercase;transition:all .4s var(--ease);display:inline-flex;align-items:center;gap:8px;
+  }
+  .btn-outline:hover{background:var(--gold);color:#fff;}
+  .btn-solid{
+    background:linear-gradient(120deg,var(--gold),var(--gold-2));color:#fff;padding:14px 34px;border-radius:30px;
+    font-size:11px;letter-spacing:2px;text-transform:uppercase;transition:all .4s var(--ease);box-shadow:0 12px 26px -10px rgba(179,148,89,.6);
+  }
+  .btn-solid:hover{transform:translateY(-3px);box-shadow:0 18px 30px -10px rgba(179,148,89,.7);}
+
+  /* ================= FAMILY ================= */
+  .family-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:26px;}
+  @media(max-width:760px){.family-grid{grid-template-columns:repeat(2,1fr);}}
+  .fam-card{text-align:center;padding:14px;transition:transform .5s var(--ease);}
+  .fam-card:hover{transform:translateY(-6px);}
+  .fam-avatar{width:92px;height:92px;border-radius:50%;margin:0 auto 16px;background:radial-gradient(circle at 35% 30%,#fbf3e6,#f3e7d8 55%,#efd9e2 100%);
+    display:flex;align-items:center;justify-content:center;border:1px solid var(--gold-2);box-shadow:var(--shadow-soft);position:relative;}
+  .fam-avatar::before{content:'';position:absolute;inset:-6px;border-radius:50%;border:1px dashed rgba(179,148,89,.35);}
+  .fam-avatar svg{width:32px;height:32px;opacity:.55;}
+  .fam-name{font-size:18px;color:var(--purple-dark);}
+  .fam-role{font-size:10.5px;letter-spacing:1.5px;text-transform:uppercase;color:var(--gold);margin-top:4px;}
+
+  /* ================= RSVP ================= */
+  #rsvp{position:relative;}
+  .rsvp-wrap{max-width:580px;margin:0 auto;background:var(--glass);border-radius:16px;padding:60px 48px;
+    box-shadow:var(--shadow-soft);position:relative;border:var(--card-border);backdrop-filter:blur(6px);}
+  .rsvp-wrap::before{content:'';position:absolute;top:-1px;left:8%;right:8%;height:2px;
+    background:linear-gradient(90deg,transparent,var(--gold),transparent);}
+  .field{margin-bottom:24px;text-align:left;}
+  .field label{display:block;font-size:11px;letter-spacing:1.8px;text-transform:uppercase;color:var(--gold);margin-bottom:9px;}
+  .field input,.field select,.field textarea{
+    width:100%;border:none;border-bottom:1px solid #e2d9c8;padding:11px 6px;font-family:'Poppins',sans-serif;font-size:14px;
+    background:rgba(255,255,255,.4);color:var(--text);transition:border-color .35s var(--ease), box-shadow .35s var(--ease), background .35s var(--ease);
+    border-radius:4px 4px 0 0;
+  }
+  .field input:focus,.field select:focus,.field textarea:focus{
+    outline:none;border-color:var(--gold);background:rgba(255,255,255,.75);
+    box-shadow:0 4px 14px -6px rgba(200,168,120,.5);
+  }
+  .attend-opts{display:flex;gap:16px;}
+  .attend-opts label{display:flex;align-items:center;gap:8px;font-size:13px;color:#555;letter-spacing:0;text-transform:none;}
+  .rsvp-submit{width:100%;margin-top:10px;text-align:center;position:relative;overflow:hidden;}
+  .rsvp-submit::before{content:'';position:absolute;inset:0;background:linear-gradient(120deg,transparent,rgba(255,255,255,.45),transparent);
+    transform:translateX(-120%);transition:transform .7s var(--ease);}
+  .rsvp-submit:hover::before{transform:translateX(120%);}
+  #rsvpMsg{margin-top:20px;text-align:center;font-size:13px;color:var(--leaf);display:none;}
+
+  /* ================= LOCATION ================= */
+  .map-wrap{border:6px solid var(--paper);outline:1px solid var(--gold-2);border-radius:10px;overflow:hidden;box-shadow:var(--shadow);}
+  .map-wrap iframe{width:100%;height:420px;border:0;display:block;filter:saturate(.85);}
+  .loc-info{text-align:center;margin-top:26px;}
+
+  /* ================= FOOTER ================= */
+  footer{position:relative;padding:130px 0 56px;text-align:center;overflow:hidden;}
+  footer::before{content:'';position:absolute;inset:0;z-index:-1;
+    background:
+      radial-gradient(ellipse 60% 50% at 15% 0%, rgba(245,198,203,.30), transparent 62%),
+      radial-gradient(ellipse 55% 50% at 85% 100%, rgba(184,107,169,.16), transparent 62%),
+      radial-gradient(ellipse 40% 30% at 50% 50%, rgba(179,148,89,.08), transparent 65%);}
+  .foot-gold-line{width:1px;height:56px;margin:0 auto 26px;background:linear-gradient(var(--gold),transparent);}
+  .footer-love{font-family:'Allura',cursive;font-size:32px;color:var(--purple-dark);}
+  .footer-names{font-size:46px;margin:8px 0;}
+  .footer-sub{font-size:12px;letter-spacing:3.5px;text-transform:uppercase;color:var(--gold);margin-top:16px;}
+  .social-row{display:flex;justify-content:center;gap:16px;margin-top:38px;}
+  .social-row a{width:46px;height:46px;border-radius:50%;border:1px solid var(--gold-2);display:flex;align-items:center;justify-content:center;transition:all .35s var(--ease);background:rgba(255,255,255,.4);}
+  .social-row a:hover{background:var(--gold);border-color:var(--gold);transform:translateY(-3px);box-shadow:var(--shadow-soft);}
+  .social-row svg{width:17px;height:17px;color:var(--purple-dark);transition:color .3s;}
+  .social-row a:hover svg{color:#fff;}
+  .foot-actions{display:flex;justify-content:center;gap:14px;margin-top:42px;flex-wrap:wrap;}
+  .foot-copy{margin-top:56px;font-size:10.5px;letter-spacing:1.2px;color:#9a9a9a;}
+
+  /* ---------- floating utilities ---------- */
+  .float-utils{position:fixed;right:22px;bottom:22px;z-index:900;display:flex;flex-direction:column;gap:12px;align-items:flex-end;}
+  .fu-btn{
+    width:50px;height:50px;border-radius:50%;background:var(--paper);box-shadow:var(--shadow);
+    display:flex;align-items:center;justify-content:center;color:var(--purple-dark);position:relative;
+  }
+  .fu-btn svg{width:20px;height:20px;}
+  .fu-btn.playing svg{animation:spin 4s linear infinite;}
+  @keyframes spin{to{transform:rotate(360deg);}}
+  .fu-tooltip{position:absolute;right:60px;top:50%;transform:translateY(-50%);background:var(--text);color:#fff;
+    padding:6px 12px;border-radius:5px;font-size:11px;white-space:nowrap;opacity:0;pointer-events:none;transition:opacity .3s;}
+  .fu-btn:hover .fu-tooltip{opacity:1;}
+
+  #toast{position:fixed;left:50%;bottom:30px;transform:translate(-50%,20px);background:var(--purple-dark);color:#fff;
+    padding:12px 22px;border-radius:30px;font-size:12.5px;letter-spacing:.5px;z-index:9000;opacity:0;pointer-events:none;transition:all .4s var(--ease);}
+  #toast.show{opacity:1;transform:translate(-50%,0);}
+
+  #confetti-canvas{position:fixed;inset:0;pointer-events:none;z-index:6000;}
+
+  .qr-box{display:inline-flex;flex-direction:column;align-items:center;gap:10px;background:var(--paper);padding:20px;border-radius:10px;box-shadow:var(--shadow);margin-top:30px;}
+  .qr-box #qrHolder{width:130px;height:130px;display:flex;align-items:center;justify-content:center;}
+  .qr-box #qrHolder svg{width:100%;height:100%;border-radius:6px;}
+  .qr-box span{font-size:10px;letter-spacing:1.5px;text-transform:uppercase;color:var(--gold);}
+
+  @media (prefers-reduced-motion: reduce){
+    *{animation-duration:.01ms !important;animation-iteration-count:1 !important;transition-duration:.01ms !important;}
+  }
+</style>
+</head>
+<body>
+
+<div id="progress"></div>
+
+<div id="loader">
+  <div class="loader-ring">
+    <svg viewBox="0 0 120 120"><circle class="bg-c" cx="60" cy="60" r="52"></circle><circle class="fg-c" cx="60" cy="60" r="52"></circle></svg>
+    <div class="loader-monogram">S&amp;M</div>
+  </div>
+  <div class="loader-label">Save The Date</div>
+</div>
+
+<div id="petals"></div>
+<canvas id="confetti-canvas"></canvas>
+<div id="toast"></div>
+
+<header id="siteHeader">
+  <div class="container nav-inner">
+    <a href="#hero" class="logo">S <span>&amp;</span> M</a>
+    <button class="burger" id="burgerBtn" aria-label="Menu"><span></span><span></span><span></span></button>
+    <nav id="mainNav">
+      <ul>
+        <li><a href="#hero" class="nav-link">Home</a></li>
+        <li><a href="#story" class="nav-link">Story</a></li>
+        <li><a href="#wedding" class="nav-link">Wedding</a></li>
+        <li><a href="#rsvp" class="nav-link">RSVP</a></li>
+        <li><a href="#location" class="nav-link">Location</a></li>
+        <li><a href="#contact" class="nav-link">Contact</a></li>
+      </ul>
+    </nav>
+  </div>
+</header>
+
+<!-- ================= HERO ================= -->
+<section id="hero">
+  <div id="hero-bg"></div>
+  <div class="hero-wash-2"></div>
+  <div class="hero-texture"></div>
+  <div class="hero-frame"></div>
+
+  <svg class="corner-floral tl" viewBox="0 0 200 200" fill="none">
+    <defs>
+      <linearGradient id="cfGold" x1="0" y1="0" x2="1" y2="1">
+        <stop offset="0%" stop-color="#C8A878"/><stop offset="100%" stop-color="#87497A" stop-opacity=".55"/>
+      </linearGradient>
+      <radialGradient id="cfBloom1" cx="50%" cy="50%" r="50%">
+        <stop offset="0%" stop-color="#F5C6CB" stop-opacity=".9"/><stop offset="100%" stop-color="#F5C6CB" stop-opacity="0"/>
+      </radialGradient>
+      <radialGradient id="cfBloom2" cx="50%" cy="50%" r="50%">
+        <stop offset="0%" stop-color="#B86BA9" stop-opacity=".7"/><stop offset="100%" stop-color="#B86BA9" stop-opacity="0"/>
+      </radialGradient>
+    </defs>
+    <path d="M8 8 C 46 34, 34 84, 78 108 C 112 126, 142 104, 162 132" stroke="url(#cfGold)" stroke-width="1.1" opacity=".85"/>
+    <path d="M8 8 C 30 48, 12 92, 54 118" stroke="#6D7C61" stroke-width="1" opacity=".45"/>
+    <circle cx="58" cy="52" r="26" fill="url(#cfBloom1)"/>
+    <circle cx="86" cy="34" r="18" fill="url(#cfBloom2)"/>
+    <circle cx="34" cy="82" r="16" fill="url(#cfBloom1)"/>
+    <circle cx="58" cy="52" r="10" fill="none" stroke="url(#cfGold)" stroke-width=".8"/>
+    <circle cx="86" cy="34" r="7" fill="none" stroke="url(#cfGold)" stroke-width=".8"/>
+    <circle cx="34" cy="82" r="6.5" fill="none" stroke="url(#cfGold)" stroke-width=".8"/>
+    <path d="M16 26 Q 44 6 78 20" stroke="#C8A878" stroke-width=".8" opacity=".6"/>
+    <path d="M18 60 Q 8 40 24 18" stroke="#6D7C61" stroke-width=".9" opacity=".5" fill="none"/>
+    <ellipse cx="20" cy="42" rx="6" ry="3" fill="#6D7C61" opacity=".4" transform="rotate(-30 20 42)"/>
+    <ellipse cx="12" cy="60" rx="5" ry="2.6" fill="#6D7C61" opacity=".4" transform="rotate(20 12 60)"/>
+  </svg>
+  <svg class="corner-floral br" viewBox="0 0 200 200" fill="none">
+    <path d="M8 8 C 46 34, 34 84, 78 108 C 112 126, 142 104, 162 132" stroke="url(#cfGold)" stroke-width="1.1" opacity=".85"/>
+    <path d="M8 8 C 30 48, 12 92, 54 118" stroke="#6D7C61" stroke-width="1" opacity=".45"/>
+    <circle cx="58" cy="52" r="26" fill="url(#cfBloom1)"/>
+    <circle cx="86" cy="34" r="18" fill="url(#cfBloom2)"/>
+    <circle cx="34" cy="82" r="16" fill="url(#cfBloom1)"/>
+    <circle cx="58" cy="52" r="10" fill="none" stroke="url(#cfGold)" stroke-width=".8"/>
+    <circle cx="86" cy="34" r="7" fill="none" stroke="url(#cfGold)" stroke-width=".8"/>
+    <circle cx="34" cy="82" r="6.5" fill="none" stroke="url(#cfGold)" stroke-width=".8"/>
+    <path d="M16 26 Q 44 6 78 20" stroke="#C8A878" stroke-width=".8" opacity=".6"/>
+    <path d="M18 60 Q 8 40 24 18" stroke="#6D7C61" stroke-width=".9" opacity=".5" fill="none"/>
+    <ellipse cx="20" cy="42" rx="6" ry="3" fill="#6D7C61" opacity=".4" transform="rotate(-30 20 42)"/>
+    <ellipse cx="12" cy="60" rx="5" ry="2.6" fill="#6D7C61" opacity=".4" transform="rotate(20 12 60)"/>
+  </svg>
+
+  <div class="hero-particles" id="heroParticles"></div>
+
+  <div class="hero-inner">
+    <div class="hero-glow"></div>
+    <span class="hero-eyebrow script">Save The Date</span>
+    <h1 class="hero-names">SHAFIN<span class="hero-amp">&amp;</span>MINHA</h1>
+    <div class="hero-date cinzel">SUNDAY &nbsp;·&nbsp; 26<sup>TH</sup> JULY 2026</div>
+    <div class="hero-venue">Atland Convention Center, Ayikkarapedi</div>
+
+    <div class="hero-count" id="heroCountdown">
+      <div class="hc-item"><div class="hc-num" data-unit="days">00</div><div class="hc-label">Days</div></div>
+      <div class="hc-item"><div class="hc-num" data-unit="hours">00</div><div class="hc-label">Hours</div></div>
+      <div class="hc-item"><div class="hc-num" data-unit="minutes">00</div><div class="hc-label">Mins</div></div>
+      <div class="hc-item"><div class="hc-num" data-unit="seconds">00</div><div class="hc-label">Secs</div></div>
+    </div>
+  </div>
+
+  <div class="scroll-ind"><span>Scroll</span><div class="scroll-line"></div></div>
+</section>
+
+<!-- ================= COUNTDOWN ================= -->
+<section id="countdown">
+  <div class="container">
+    <div class="section-head reveal">
+      <span class="eyebrow script">Almost there</span>
+      <h2 class="section-title">Counting Down To Forever</h2>
+      <div class="divider"><svg viewBox="0 0 120 20" preserveAspectRatio="none"><path class="dv-line" d="M0 10 H45" fill="none"/><path class="dv-line" d="M75 10 H120" fill="none"/><g transform="translate(60,10)"><circle class="dv-dot" r="3"/><path class="dv-leaf" d="M-14 0 C-10 -7 -2 -7 0 0 C-2 7 -10 7 -14 0Z"/><path class="dv-leaf" d="M14 0 C10 -7 2 -7 0 0 C2 7 10 7 14 0Z"/></g></svg></div>
+    </div>
+    <div class="count-grid" id="fullCountdown">
+      <div class="count-card reveal scale"><div><div class="count-num" data-unit="days">00</div><div class="count-label">Days</div></div></div>
+      <div class="count-card reveal scale"><div><div class="count-num" data-unit="hours">00</div><div class="count-label">Hours</div></div></div>
+      <div class="count-card reveal scale"><div><div class="count-num" data-unit="minutes">00</div><div class="count-label">Minutes</div></div></div>
+      <div class="count-card reveal scale"><div><div class="count-num" data-unit="seconds">00</div><div class="count-label">Seconds</div></div></div>
+    </div>
+  </div>
+</section>
+
+<!-- ================= BRIDE & GROOM ================= -->
+<section id="couple">
+  <div class="container">
+    <div class="section-head reveal">
+      <span class="eyebrow script">The Couple</span>
+      <h2 class="section-title">Bride &amp; Groom</h2>
+      <div class="divider"><svg viewBox="0 0 120 20" preserveAspectRatio="none"><path class="dv-line" d="M0 10 H45" fill="none"/><path class="dv-line" d="M75 10 H120" fill="none"/><g transform="translate(60,10)"><circle class="dv-dot" r="3"/><path class="dv-leaf" d="M-14 0 C-10 -7 -2 -7 0 0 C-2 7 -10 7 -14 0Z"/><path class="dv-leaf" d="M14 0 C10 -7 2 -7 0 0 C2 7 10 7 14 0Z"/></g></svg></div>
+    </div>
+
+    <div class="couple-grid">
+      <div class="couple-card reveal left">
+        <div class="portrait">
+          <div class="monogram-wrap">
+            <svg class="m-petals" viewBox="0 0 190 190" fill="none">
+              <path d="M95 30 C 60 45, 45 80, 95 110 C 145 80, 130 45, 95 30Z" fill="var(--gold-2)" opacity=".14"/>
+              <path d="M40 95 Q 95 60 150 95" stroke="var(--gold)" stroke-width="1" opacity=".35" fill="none"/>
+              <path d="M40 95 Q 95 130 150 95" stroke="var(--gold)" stroke-width="1" opacity=".35" fill="none"/>
+              <circle cx="95" cy="95" r="58" fill="none" stroke="var(--purple)" stroke-width=".6" opacity=".25"/>
+            </svg>
+            <span class="monogram-letter script">S</span>
+          </div>
+        </div>
+        <h3 class="couple-name">Shafin</h3>
+        <div class="couple-role">The Groom</div>
+        <p class="couple-meta">Son of Sirajudheen P K &amp; Shakkeela M P<br>Mundanoor House, Kuriyodam</p>
+      </div>
+
+      <div class="couple-divider">
+        <div class="line"></div>
+        <span class="amp">&amp;</span>
+        <div class="line"></div>
+      </div>
+
+      <div class="couple-card reveal right">
+        <div class="portrait">
+          <div class="monogram-wrap">
+            <svg class="m-petals" viewBox="0 0 190 190" fill="none">
+              <path d="M95 30 C 60 45, 45 80, 95 110 C 145 80, 130 45, 95 30Z" fill="var(--purple)" opacity=".14"/>
+              <path d="M40 95 Q 95 60 150 95" stroke="var(--gold)" stroke-width="1" opacity=".35" fill="none"/>
+              <path d="M40 95 Q 95 130 150 95" stroke="var(--gold)" stroke-width="1" opacity=".35" fill="none"/>
+              <circle cx="95" cy="95" r="58" fill="none" stroke="var(--purple)" stroke-width=".6" opacity=".25"/>
+            </svg>
+            <span class="monogram-letter script">M</span>
+          </div>
+        </div>
+        <h3 class="couple-name">Minha</h3>
+        <div class="couple-role">The Bride</div>
+        <p class="couple-meta">Daughter of Ali Akbar P &amp; Shareena E M<br>Chelakkad House, Periyambalam</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ================= OUR STORY ================= -->
+<section id="story">
+  <div class="container">
+    <div class="section-head reveal">
+      <span class="eyebrow script">Our Journey</span>
+      <h2 class="section-title">Our Story</h2>
+      <div class="divider"><svg viewBox="0 0 120 20" preserveAspectRatio="none"><path class="dv-line" d="M0 10 H45" fill="none"/><path class="dv-line" d="M75 10 H120" fill="none"/><g transform="translate(60,10)"><circle class="dv-dot" r="3"/><path class="dv-leaf" d="M-14 0 C-10 -7 -2 -7 0 0 C-2 7 -10 7 -14 0Z"/><path class="dv-leaf" d="M14 0 C10 -7 2 -7 0 0 C2 7 10 7 14 0Z"/></g></svg></div>
+    </div>
+
+    <div class="timeline">
+      <div class="t-line"></div>
+      <div class="t-item reveal">
+        <div class="t-icon">🌸</div>
+        <div class="t-year">First Meeting</div>
+        <h4 class="t-title">Where It Began</h4>
+        <p class="t-desc">A quiet introduction that felt, quite unexpectedly, like the start of something.</p>
+      </div>
+      <div class="t-item reveal">
+        <div class="t-icon">🤍</div>
+        <div class="t-year">Friendship</div>
+        <h4 class="t-title">Growing Closer</h4>
+        <p class="t-desc">Conversations turned into companionship, and companionship into certainty.</p>
+      </div>
+      <div class="t-item reveal">
+        <div class="t-icon">💍</div>
+        <div class="t-year">The Proposal</div>
+        <h4 class="t-title">A Promise Made</h4>
+        <p class="t-desc">The moment two families said yes to one shared future.</p>
+      </div>
+      <div class="t-item reveal">
+        <div class="t-icon">❤️</div>
+        <div class="t-year">26 July 2026</div>
+        <h4 class="t-title">The Wedding</h4>
+        <p class="t-desc">The beginning of forever — and we'd love for you to be there.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ================= WEDDING DETAILS ================= -->
+<section id="wedding" style="background:linear-gradient(180deg,transparent,rgba(245,198,203,.12),transparent);">
+  <div class="container">
+    <div class="section-head reveal">
+      <span class="eyebrow script">Details</span>
+      <h2 class="section-title">Wedding Details</h2>
+      <div class="divider"><svg viewBox="0 0 120 20" preserveAspectRatio="none"><path class="dv-line" d="M0 10 H45" fill="none"/><path class="dv-line" d="M75 10 H120" fill="none"/><g transform="translate(60,10)"><circle class="dv-dot" r="3"/><path class="dv-leaf" d="M-14 0 C-10 -7 -2 -7 0 0 C-2 7 -10 7 -14 0Z"/><path class="dv-leaf" d="M14 0 C10 -7 2 -7 0 0 C2 7 10 7 14 0Z"/></g></svg></div>
+    </div>
+
+    <div class="details-grid" style="grid-template-columns:minmax(0,560px);justify-content:center;">
+      <div class="detail-card reveal scale">
+        <span class="detail-tag script">The Celebration</span>
+        <h3 class="detail-title">Wedding</h3>
+        <div class="detail-row"><span class="di"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M3 10h18M8 3v4M16 3v4"/></svg></span><span>Sunday, 26th July 2026</span></div>
+        <div class="detail-row"><span class="di"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 3"/></svg></span><span>12:30 PM — 2:30 PM</span></div>
+        <div class="detail-row"><span class="di"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4"><path d="M12 21s7-6.2 7-11.5A7 7 0 0 0 5 9.5C5 14.8 12 21 12 21z"/><circle cx="12" cy="9.5" r="2.3"/></svg></span><span>Atland Convention Center, Ayikkarapedi</span></div>
+        <div class="detail-row"><span class="di"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4"><path d="M6 2l1.5 4H16L17.5 2M4 8h16l-1.5 12a2 2 0 0 1-2 2H7.5a2 2 0 0 1-2-2L4 8z"/></svg></span><span>Dress Code: Pastel &amp; Gold Elegance</span></div>
+        <div class="detail-btns">
+          <button class="btn-outline" id="addCal1">Add to Calendar</button>
+          <a class="btn-outline" href="#location">View Location</a>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ================= FAMILY ================= -->
+<section id="family" style="background:linear-gradient(180deg,transparent,rgba(179,148,89,.08),transparent);">
+  <div class="container">
+    <div class="section-head reveal">
+      <span class="eyebrow script">With Blessings Of</span>
+      <h2 class="section-title">Our Families</h2>
+      <div class="divider"><svg viewBox="0 0 120 20" preserveAspectRatio="none"><path class="dv-line" d="M0 10 H45" fill="none"/><path class="dv-line" d="M75 10 H120" fill="none"/><g transform="translate(60,10)"><circle class="dv-dot" r="3"/><path class="dv-leaf" d="M-14 0 C-10 -7 -2 -7 0 0 C-2 7 -10 7 -14 0Z"/><path class="dv-leaf" d="M14 0 C10 -7 2 -7 0 0 C2 7 10 7 14 0Z"/></g></svg></div>
+    </div>
+    <div class="family-grid">
+      <div class="fam-card reveal"><div class="fam-avatar"><svg viewBox="0 0 24 24" fill="none" stroke="#87497A" stroke-width="1.2"><circle cx="12" cy="8" r="4"/><path d="M4 20c0-4.4 3.6-7 8-7s8 2.6 8 7"/></svg></div><div class="fam-name">Sirajudheen P K</div><div class="fam-role">Father of the Groom</div></div>
+      <div class="fam-card reveal"><div class="fam-avatar"><svg viewBox="0 0 24 24" fill="none" stroke="#87497A" stroke-width="1.2"><circle cx="12" cy="8" r="4"/><path d="M4 20c0-4.4 3.6-7 8-7s8 2.6 8 7"/></svg></div><div class="fam-name">Shakkeela M P</div><div class="fam-role">Mother of the Groom</div></div>
+      <div class="fam-card reveal"><div class="fam-avatar"><svg viewBox="0 0 24 24" fill="none" stroke="#87497A" stroke-width="1.2"><circle cx="12" cy="8" r="4"/><path d="M4 20c0-4.4 3.6-7 8-7s8 2.6 8 7"/></svg></div><div class="fam-name">Ali Akbar P</div><div class="fam-role">Father of the Bride</div></div>
+      <div class="fam-card reveal"><div class="fam-avatar"><svg viewBox="0 0 24 24" fill="none" stroke="#87497A" stroke-width="1.2"><circle cx="12" cy="8" r="4"/><path d="M4 20c0-4.4 3.6-7 8-7s8 2.6 8 7"/></svg></div><div class="fam-name">Shareena E M</div><div class="fam-role">Mother of the Bride</div></div>
+    </div>
+  </div>
+</section>
+
+<!-- ================= RSVP ================= -->
+<section id="rsvp">
+  <div class="container">
+    <div class="section-head reveal">
+      <span class="eyebrow script">Kindly Respond</span>
+      <h2 class="section-title">RSVP</h2>
+      <div class="divider"><svg viewBox="0 0 120 20" preserveAspectRatio="none"><path class="dv-line" d="M0 10 H45" fill="none"/><path class="dv-line" d="M75 10 H120" fill="none"/><g transform="translate(60,10)"><circle class="dv-dot" r="3"/><path class="dv-leaf" d="M-14 0 C-10 -7 -2 -7 0 0 C-2 7 -10 7 -14 0Z"/><path class="dv-leaf" d="M14 0 C10 -7 2 -7 0 0 C2 7 10 7 14 0Z"/></g></svg></div>
+    </div>
+
+    <form class="rsvp-wrap reveal scale" id="rsvpForm">
+      <div class="field"><label>Your Name</label><input type="text" required placeholder="Enter your full name" id="rName"></div>
+      <div class="field"><label>Phone Number</label><input type="tel" required placeholder="Enter your number" id="rPhone"></div>
+      <div class="field"><label>Number of Guests</label>
+        <select id="rGuests"><option value="1">Just me</option><option value="2">2 Guests</option><option value="3">3 Guests</option><option value="4">4 Guests</option><option value="5+">5+ Guests</option></select>
+      </div>
+      <div class="field">
+        <label>Will You Attend?</label>
+        <div class="attend-opts">
+          <label><input type="radio" name="attend" value="yes" checked> Yes, we'll be there</label>
+          <label><input type="radio" name="attend" value="no"> Sorry, can't make it</label>
+        </div>
+      </div>
+      <div class="field"><label>Message (optional)</label><textarea rows="3" placeholder="Leave a note for the couple" id="rMessage"></textarea></div>
+      <button type="submit" class="btn-solid rsvp-submit">Send RSVP</button>
+      <div id="rsvpMsg"></div>
+    </form>
+  </div>
+</section>
+
+<!-- ================= LOCATION ================= -->
+<section id="location">
+  <div class="container">
+    <div class="section-head reveal">
+      <span class="eyebrow script">Find Us</span>
+      <h2 class="section-title">Venue Location</h2>
+      <div class="divider"><svg viewBox="0 0 120 20" preserveAspectRatio="none"><path class="dv-line" d="M0 10 H45" fill="none"/><path class="dv-line" d="M75 10 H120" fill="none"/><g transform="translate(60,10)"><circle class="dv-dot" r="3"/><path class="dv-leaf" d="M-14 0 C-10 -7 -2 -7 0 0 C-2 7 -10 7 -14 0Z"/><path class="dv-leaf" d="M14 0 C10 -7 2 -7 0 0 C2 7 10 7 14 0Z"/></g></svg></div>
+    </div>
+
+    <div class="map-wrap reveal scale">
+      <iframe loading="lazy" src="https://www.google.com/maps?q=Atland+Convention+Center+Ayikkarapedi&output=embed" allowfullscreen></iframe>
+    </div>
+    <div class="loc-info reveal">
+      <h3 style="font-size:22px;color:var(--purple-dark);">Atland Convention Center</h3>
+      <p style="font-size:13px;color:#888;margin-top:4px;">Ayikkarapedi</p>
+      <a class="btn-solid" style="display:inline-block;margin-top:22px;" href="https://www.google.com/maps/dir/?api=1&destination=Atland+Convention+Center+Ayikkarapedi" target="_blank" rel="noopener">Navigate</a>
+    </div>
+  </div>
+</section>
+
+<!-- ================= FOOTER / CONTACT ================= -->
+<footer id="contact">
+  <svg class="corner-floral tl" style="width:180px;opacity:.55;" viewBox="0 0 200 200" fill="none">
+    <path d="M8 8 C 46 34, 34 84, 78 108 C 112 126, 142 104, 162 132" stroke="#C8A878" stroke-width="1.1" opacity=".8"/>
+    <path d="M8 8 C 30 48, 12 92, 54 118" stroke="#6D7C61" stroke-width="1" opacity=".4"/>
+    <circle cx="58" cy="52" r="22" fill="#F5C6CB" opacity=".35"/>
+    <circle cx="86" cy="34" r="14" fill="#B86BA9" opacity=".3"/>
+  </svg>
+  <svg class="corner-floral br" style="width:180px;opacity:.55;" viewBox="0 0 200 200" fill="none">
+    <path d="M8 8 C 46 34, 34 84, 78 108 C 112 126, 142 104, 162 132" stroke="#C8A878" stroke-width="1.1" opacity=".8"/>
+    <path d="M8 8 C 30 48, 12 92, 54 118" stroke="#6D7C61" stroke-width="1" opacity=".4"/>
+    <circle cx="58" cy="52" r="22" fill="#F5C6CB" opacity=".35"/>
+    <circle cx="86" cy="34" r="14" fill="#B86BA9" opacity=".3"/>
+  </svg>
+  <div class="container">
+    <div class="foot-gold-line"></div>
+    <div class="footer-love script">With Love</div>
+    <h2 class="footer-names">Shafin <span style="color:var(--purple);">❤</span> Minha</h2>
+    <div class="footer-sub">See You There</div>
+
+    <div class="social-row">
+      <a href="#" aria-label="Instagram"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r="1"/></svg></a>
+      <a href="#" aria-label="WhatsApp" id="footWhatsapp"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4"><path d="M21 11.5a8.5 8.5 0 1 1-3.9-7.1M21 11.5L21 3l-4 2"/></svg></a>
+      <a href="tel:+919074988924" aria-label="Call"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4"><path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.1 4.2 2 2 0 0 1 4 2h3a2 2 0 0 1 2 1.7c.1.9.3 1.8.6 2.7a2 2 0 0 1-.5 2.1L7.9 9.7a16 16 0 0 0 6 6l1.2-1.2a2 2 0 0 1 2.1-.5c.9.3 1.8.5 2.7.6a2 2 0 0 1 1.7 2z"/></svg></a>
+      <a href="mailto:hello@example.com" aria-label="Email"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3 7 9 6 9-6"/></svg></a>
+    </div>
+
+    <div class="foot-actions">
+      <button class="btn-outline" id="shareBtn">Share Invitation</button>
+      <button class="btn-outline" id="copyBtn">Copy Link</button>
+      <a class="btn-outline" id="waRsvp" href="#" target="_blank" rel="noopener">WhatsApp RSVP</a>
+    </div>
+
+    <div class="qr-box">
+      <div id="qrHolder"></div>
+      <span>Scan to Open Invitation</span>
+    </div>
+
+    <p class="foot-copy">Crafted with love for Shafin &amp; Minha · 26 July 2026</p>
+  </div>
+</footer>
+
+<div class="float-utils">
+  <button class="fu-btn" id="musicBtn"><span class="fu-tooltip">Play Music</span>
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4"><path d="M9 18V5l12-2v13"/><circle cx="6" cy="18" r="3"/><circle cx="18" cy="16" r="3"/></svg>
+  </button>
+  <audio id="bgAudio" loop src="audio/bg-music.mp3"></audio>
+</div>
+
+<script>
+/* QR Code Generator for JavaScript — Copyright (c) 2009 Kazuhiko Arase, MIT License. Embedded so the invitation QR works fully offline/without external network calls. */
+//---------------------------------------------------------------------
+//
+// QR Code Generator for JavaScript
+//
+// Copyright (c) 2009 Kazuhiko Arase
+//
+// URL: http://www.d-project.com/
+//
+// Licensed under the MIT license:
+//  http://www.opensource.org/licenses/mit-license.php
+//
+// The word 'QR Code' is registered trademark of
+// DENSO WAVE INCORPORATED
+//  http://www.denso-wave.com/qrcode/faqpatent-e.html
+//
+//---------------------------------------------------------------------
+
+var qrcode = function() {
+
+  //---------------------------------------------------------------------
+  // qrcode
+  //---------------------------------------------------------------------
+
+  /**
+   * qrcode
+   * @param typeNumber 1 to 40
+   * @param errorCorrectionLevel 'L','M','Q','H'
+   */
+  var qrcode = function(typeNumber, errorCorrectionLevel) {
+
+    var PAD0 = 0xEC;
+    var PAD1 = 0x11;
+
+    var _typeNumber = typeNumber;
+    var _errorCorrectionLevel = QRErrorCorrectionLevel[errorCorrectionLevel];
+    var _modules = null;
+    var _moduleCount = 0;
+    var _dataCache = null;
+    var _dataList = [];
+
+    var _this = {};
+
+    var makeImpl = function(test, maskPattern) {
+
+      _moduleCount = _typeNumber * 4 + 17;
+      _modules = function(moduleCount) {
+        var modules = new Array(moduleCount);
+        for (var row = 0; row < moduleCount; row += 1) {
+          modules[row] = new Array(moduleCount);
+          for (var col = 0; col < moduleCount; col += 1) {
+            modules[row][col] = null;
+          }
+        }
+        return modules;
+      }(_moduleCount);
+
+      setupPositionProbePattern(0, 0);
+      setupPositionProbePattern(_moduleCount - 7, 0);
+      setupPositionProbePattern(0, _moduleCount - 7);
+      setupPositionAdjustPattern();
+      setupTimingPattern();
+      setupTypeInfo(test, maskPattern);
+
+      if (_typeNumber >= 7) {
+        setupTypeNumber(test);
+      }
+
+      if (_dataCache == null) {
+        _dataCache = createData(_typeNumber, _errorCorrectionLevel, _dataList);
+      }
+
+      mapData(_dataCache, maskPattern);
+    };
+
+    var setupPositionProbePattern = function(row, col) {
+
+      for (var r = -1; r <= 7; r += 1) {
+
+        if (row + r <= -1 || _moduleCount <= row + r) continue;
+
+        for (var c = -1; c <= 7; c += 1) {
+
+          if (col + c <= -1 || _moduleCount <= col + c) continue;
+
+          if ( (0 <= r && r <= 6 && (c == 0 || c == 6) )
+              || (0 <= c && c <= 6 && (r == 0 || r == 6) )
+              || (2 <= r && r <= 4 && 2 <= c && c <= 4) ) {
+            _modules[row + r][col + c] = true;
+          } else {
+            _modules[row + r][col + c] = false;
+          }
+        }
+      }
+    };
+
+    var getBestMaskPattern = function() {
+
+      var minLostPoint = 0;
+      var pattern = 0;
+
+      for (var i = 0; i < 8; i += 1) {
+
+        makeImpl(true, i);
+
+        var lostPoint = QRUtil.getLostPoint(_this);
+
+        if (i == 0 || minLostPoint > lostPoint) {
+          minLostPoint = lostPoint;
+          pattern = i;
+        }
+      }
+
+      return pattern;
+    };
+
+    var setupTimingPattern = function() {
+
+      for (var r = 8; r < _moduleCount - 8; r += 1) {
+        if (_modules[r][6] != null) {
+          continue;
+        }
+        _modules[r][6] = (r % 2 == 0);
+      }
+
+      for (var c = 8; c < _moduleCount - 8; c += 1) {
+        if (_modules[6][c] != null) {
+          continue;
+        }
+        _modules[6][c] = (c % 2 == 0);
+      }
+    };
+
+    var setupPositionAdjustPattern = function() {
+
+      var pos = QRUtil.getPatternPosition(_typeNumber);
+
+      for (var i = 0; i < pos.length; i += 1) {
+
+        for (var j = 0; j < pos.length; j += 1) {
+
+          var row = pos[i];
+          var col = pos[j];
+
+          if (_modules[row][col] != null) {
+            continue;
+          }
+
+          for (var r = -2; r <= 2; r += 1) {
+
+            for (var c = -2; c <= 2; c += 1) {
+
+              if (r == -2 || r == 2 || c == -2 || c == 2
+                  || (r == 0 && c == 0) ) {
+                _modules[row + r][col + c] = true;
+              } else {
+                _modules[row + r][col + c] = false;
+              }
+            }
+          }
+        }
+      }
+    };
+
+    var setupTypeNumber = function(test) {
+
+      var bits = QRUtil.getBCHTypeNumber(_typeNumber);
+
+      for (var i = 0; i < 18; i += 1) {
+        var mod = (!test && ( (bits >> i) & 1) == 1);
+        _modules[Math.floor(i / 3)][i % 3 + _moduleCount - 8 - 3] = mod;
+      }
+
+      for (var i = 0; i < 18; i += 1) {
+        var mod = (!test && ( (bits >> i) & 1) == 1);
+        _modules[i % 3 + _moduleCount - 8 - 3][Math.floor(i / 3)] = mod;
+      }
+    };
+
+    var setupTypeInfo = function(test, maskPattern) {
+
+      var data = (_errorCorrectionLevel << 3) | maskPattern;
+      var bits = QRUtil.getBCHTypeInfo(data);
+
+      // vertical
+      for (var i = 0; i < 15; i += 1) {
+
+        var mod = (!test && ( (bits >> i) & 1) == 1);
+
+        if (i < 6) {
+          _modules[i][8] = mod;
+        } else if (i < 8) {
+          _modules[i + 1][8] = mod;
+        } else {
+          _modules[_moduleCount - 15 + i][8] = mod;
+        }
+      }
+
+      // horizontal
+      for (var i = 0; i < 15; i += 1) {
+
+        var mod = (!test && ( (bits >> i) & 1) == 1);
+
+        if (i < 8) {
+          _modules[8][_moduleCount - i - 1] = mod;
+        } else if (i < 9) {
+          _modules[8][15 - i - 1 + 1] = mod;
+        } else {
+          _modules[8][15 - i - 1] = mod;
+        }
+      }
+
+      // fixed module
+      _modules[_moduleCount - 8][8] = (!test);
+    };
+
+    var mapData = function(data, maskPattern) {
+
+      var inc = -1;
+      var row = _moduleCount - 1;
+      var bitIndex = 7;
+      var byteIndex = 0;
+      var maskFunc = QRUtil.getMaskFunction(maskPattern);
+
+      for (var col = _moduleCount - 1; col > 0; col -= 2) {
+
+        if (col == 6) col -= 1;
+
+        while (true) {
+
+          for (var c = 0; c < 2; c += 1) {
+
+            if (_modules[row][col - c] == null) {
+
+              var dark = false;
+
+              if (byteIndex < data.length) {
+                dark = ( ( (data[byteIndex] >>> bitIndex) & 1) == 1);
+              }
+
+              var mask = maskFunc(row, col - c);
+
+              if (mask) {
+                dark = !dark;
+              }
+
+              _modules[row][col - c] = dark;
+              bitIndex -= 1;
+
+              if (bitIndex == -1) {
+                byteIndex += 1;
+                bitIndex = 7;
+              }
+            }
+          }
+
+          row += inc;
+
+          if (row < 0 || _moduleCount <= row) {
+            row -= inc;
+            inc = -inc;
+            break;
+          }
+        }
+      }
+    };
+
+    var createBytes = function(buffer, rsBlocks) {
+
+      var offset = 0;
+
+      var maxDcCount = 0;
+      var maxEcCount = 0;
+
+      var dcdata = new Array(rsBlocks.length);
+      var ecdata = new Array(rsBlocks.length);
+
+      for (var r = 0; r < rsBlocks.length; r += 1) {
+
+        var dcCount = rsBlocks[r].dataCount;
+        var ecCount = rsBlocks[r].totalCount - dcCount;
+
+        maxDcCount = Math.max(maxDcCount, dcCount);
+        maxEcCount = Math.max(maxEcCount, ecCount);
+
+        dcdata[r] = new Array(dcCount);
+
+        for (var i = 0; i < dcdata[r].length; i += 1) {
+          dcdata[r][i] = 0xff & buffer.getBuffer()[i + offset];
+        }
+        offset += dcCount;
+
+        var rsPoly = QRUtil.getErrorCorrectPolynomial(ecCount);
+        var rawPoly = qrPolynomial(dcdata[r], rsPoly.getLength() - 1);
+
+        var modPoly = rawPoly.mod(rsPoly);
+        ecdata[r] = new Array(rsPoly.getLength() - 1);
+        for (var i = 0; i < ecdata[r].length; i += 1) {
+          var modIndex = i + modPoly.getLength() - ecdata[r].length;
+          ecdata[r][i] = (modIndex >= 0)? modPoly.getAt(modIndex) : 0;
+        }
+      }
+
+      var totalCodeCount = 0;
+      for (var i = 0; i < rsBlocks.length; i += 1) {
+        totalCodeCount += rsBlocks[i].totalCount;
+      }
+
+      var data = new Array(totalCodeCount);
+      var index = 0;
+
+      for (var i = 0; i < maxDcCount; i += 1) {
+        for (var r = 0; r < rsBlocks.length; r += 1) {
+          if (i < dcdata[r].length) {
+            data[index] = dcdata[r][i];
+            index += 1;
+          }
+        }
+      }
+
+      for (var i = 0; i < maxEcCount; i += 1) {
+        for (var r = 0; r < rsBlocks.length; r += 1) {
+          if (i < ecdata[r].length) {
+            data[index] = ecdata[r][i];
+            index += 1;
+          }
+        }
+      }
+
+      return data;
+    };
+
+    var createData = function(typeNumber, errorCorrectionLevel, dataList) {
+
+      var rsBlocks = QRRSBlock.getRSBlocks(typeNumber, errorCorrectionLevel);
+
+      var buffer = qrBitBuffer();
+
+      for (var i = 0; i < dataList.length; i += 1) {
+        var data = dataList[i];
+        buffer.put(data.getMode(), 4);
+        buffer.put(data.getLength(), QRUtil.getLengthInBits(data.getMode(), typeNumber) );
+        data.write(buffer);
+      }
+
+      // calc num max data.
+      var totalDataCount = 0;
+      for (var i = 0; i < rsBlocks.length; i += 1) {
+        totalDataCount += rsBlocks[i].dataCount;
+      }
+
+      if (buffer.getLengthInBits() > totalDataCount * 8) {
+        throw 'code length overflow. ('
+          + buffer.getLengthInBits()
+          + '>'
+          + totalDataCount * 8
+          + ')';
+      }
+
+      // end code
+      if (buffer.getLengthInBits() + 4 <= totalDataCount * 8) {
+        buffer.put(0, 4);
+      }
+
+      // padding
+      while (buffer.getLengthInBits() % 8 != 0) {
+        buffer.putBit(false);
+      }
+
+      // padding
+      while (true) {
+
+        if (buffer.getLengthInBits() >= totalDataCount * 8) {
+          break;
+        }
+        buffer.put(PAD0, 8);
+
+        if (buffer.getLengthInBits() >= totalDataCount * 8) {
+          break;
+        }
+        buffer.put(PAD1, 8);
+      }
+
+      return createBytes(buffer, rsBlocks);
+    };
+
+    _this.addData = function(data, mode) {
+
+      mode = mode || 'Byte';
+
+      var newData = null;
+
+      switch(mode) {
+      case 'Numeric' :
+        newData = qrNumber(data);
+        break;
+      case 'Alphanumeric' :
+        newData = qrAlphaNum(data);
+        break;
+      case 'Byte' :
+        newData = qr8BitByte(data);
+        break;
+      case 'Kanji' :
+        newData = qrKanji(data);
+        break;
+      default :
+        throw 'mode:' + mode;
+      }
+
+      _dataList.push(newData);
+      _dataCache = null;
+    };
+
+    _this.isDark = function(row, col) {
+      if (row < 0 || _moduleCount <= row || col < 0 || _moduleCount <= col) {
+        throw row + ',' + col;
+      }
+      return _modules[row][col];
+    };
+
+    _this.getModuleCount = function() {
+      return _moduleCount;
+    };
+
+    _this.make = function() {
+      if (_typeNumber < 1) {
+        var typeNumber = 1;
+
+        for (; typeNumber < 40; typeNumber++) {
+          var rsBlocks = QRRSBlock.getRSBlocks(typeNumber, _errorCorrectionLevel);
+          var buffer = qrBitBuffer();
+
+          for (var i = 0; i < _dataList.length; i++) {
+            var data = _dataList[i];
+            buffer.put(data.getMode(), 4);
+            buffer.put(data.getLength(), QRUtil.getLengthInBits(data.getMode(), typeNumber) );
+            data.write(buffer);
+          }
+
+          var totalDataCount = 0;
+          for (var i = 0; i < rsBlocks.length; i++) {
+            totalDataCount += rsBlocks[i].dataCount;
+          }
+
+          if (buffer.getLengthInBits() <= totalDataCount * 8) {
+            break;
+          }
+        }
+
+        _typeNumber = typeNumber;
+      }
+
+      makeImpl(false, getBestMaskPattern() );
+    };
+
+    _this.createTableTag = function(cellSize, margin) {
+
+      cellSize = cellSize || 2;
+      margin = (typeof margin == 'undefined')? cellSize * 4 : margin;
+
+      var qrHtml = '';
+
+      qrHtml += '<table style="';
+      qrHtml += ' border-width: 0px; border-style: none;';
+      qrHtml += ' border-collapse: collapse;';
+      qrHtml += ' padding: 0px; margin: ' + margin + 'px;';
+      qrHtml += '">';
+      qrHtml += '<tbody>';
+
+      for (var r = 0; r < _this.getModuleCount(); r += 1) {
+
+        qrHtml += '<tr>';
+
+        for (var c = 0; c < _this.getModuleCount(); c += 1) {
+          qrHtml += '<td style="';
+          qrHtml += ' border-width: 0px; border-style: none;';
+          qrHtml += ' border-collapse: collapse;';
+          qrHtml += ' padding: 0px; margin: 0px;';
+          qrHtml += ' width: ' + cellSize + 'px;';
+          qrHtml += ' height: ' + cellSize + 'px;';
+          qrHtml += ' background-color: ';
+          qrHtml += _this.isDark(r, c)? '#000000' : '#ffffff';
+          qrHtml += ';';
+          qrHtml += '"/>';
+        }
+
+        qrHtml += '</tr>';
+      }
+
+      qrHtml += '</tbody>';
+      qrHtml += '</table>';
+
+      return qrHtml;
+    };
+
+    _this.createSvgTag = function(cellSize, margin, alt, title) {
+
+      var opts = {};
+      if (typeof arguments[0] == 'object') {
+        // Called by options.
+        opts = arguments[0];
+        // overwrite cellSize and margin.
+        cellSize = opts.cellSize;
+        margin = opts.margin;
+        alt = opts.alt;
+        title = opts.title;
+      }
+
+      cellSize = cellSize || 2;
+      margin = (typeof margin == 'undefined')? cellSize * 4 : margin;
+
+      // Compose alt property surrogate
+      alt = (typeof alt === 'string') ? {text: alt} : alt || {};
+      alt.text = alt.text || null;
+      alt.id = (alt.text) ? alt.id || 'qrcode-description' : null;
+
+      // Compose title property surrogate
+      title = (typeof title === 'string') ? {text: title} : title || {};
+      title.text = title.text || null;
+      title.id = (title.text) ? title.id || 'qrcode-title' : null;
+
+      var size = _this.getModuleCount() * cellSize + margin * 2;
+      var c, mc, r, mr, qrSvg='', rect;
+
+      rect = 'l' + cellSize + ',0 0,' + cellSize +
+        ' -' + cellSize + ',0 0,-' + cellSize + 'z ';
+
+      qrSvg += '<svg version="1.1" xmlns="http://www.w3.org/2000/svg"';
+      qrSvg += !opts.scalable ? ' width="' + size + 'px" height="' + size + 'px"' : '';
+      qrSvg += ' viewBox="0 0 ' + size + ' ' + size + '" ';
+      qrSvg += ' preserveAspectRatio="xMinYMin meet"';
+      qrSvg += (title.text || alt.text) ? ' role="img" aria-labelledby="' +
+          escapeXml([title.id, alt.id].join(' ').trim() ) + '"' : '';
+      qrSvg += '>';
+      qrSvg += (title.text) ? '<title id="' + escapeXml(title.id) + '">' +
+          escapeXml(title.text) + '</title>' : '';
+      qrSvg += (alt.text) ? '<description id="' + escapeXml(alt.id) + '">' +
+          escapeXml(alt.text) + '</description>' : '';
+      qrSvg += '<rect width="100%" height="100%" fill="white" cx="0" cy="0"/>';
+      qrSvg += '<path d="';
+
+      for (r = 0; r < _this.getModuleCount(); r += 1) {
+        mr = r * cellSize + margin;
+        for (c = 0; c < _this.getModuleCount(); c += 1) {
+          if (_this.isDark(r, c) ) {
+            mc = c*cellSize+margin;
+            qrSvg += 'M' + mc + ',' + mr + rect;
+          }
+        }
+      }
+
+      qrSvg += '" stroke="transparent" fill="black"/>';
+      qrSvg += '</svg>';
+
+      return qrSvg;
+    };
+
+    _this.createDataURL = function(cellSize, margin) {
+
+      cellSize = cellSize || 2;
+      margin = (typeof margin == 'undefined')? cellSize * 4 : margin;
+
+      var size = _this.getModuleCount() * cellSize + margin * 2;
+      var min = margin;
+      var max = size - margin;
+
+      return createDataURL(size, size, function(x, y) {
+        if (min <= x && x < max && min <= y && y < max) {
+          var c = Math.floor( (x - min) / cellSize);
+          var r = Math.floor( (y - min) / cellSize);
+          return _this.isDark(r, c)? 0 : 1;
+        } else {
+          return 1;
+        }
+      } );
+    };
+
+    _this.createImgTag = function(cellSize, margin, alt) {
+
+      cellSize = cellSize || 2;
+      margin = (typeof margin == 'undefined')? cellSize * 4 : margin;
+
+      var size = _this.getModuleCount() * cellSize + margin * 2;
+
+      var img = '';
+      img += '<img';
+      img += '\u0020src="';
+      img += _this.createDataURL(cellSize, margin);
+      img += '"';
+      img += '\u0020width="';
+      img += size;
+      img += '"';
+      img += '\u0020height="';
+      img += size;
+      img += '"';
+      if (alt) {
+        img += '\u0020alt="';
+        img += escapeXml(alt);
+        img += '"';
+      }
+      img += '/>';
+
+      return img;
+    };
+
+    var escapeXml = function(s) {
+      var escaped = '';
+      for (var i = 0; i < s.length; i += 1) {
+        var c = s.charAt(i);
+        switch(c) {
+        case '<': escaped += '&lt;'; break;
+        case '>': escaped += '&gt;'; break;
+        case '&': escaped += '&amp;'; break;
+        case '"': escaped += '&quot;'; break;
+        default : escaped += c; break;
+        }
+      }
+      return escaped;
+    };
+
+    var _createHalfASCII = function(margin) {
+      var cellSize = 1;
+      margin = (typeof margin == 'undefined')? cellSize * 2 : margin;
+
+      var size = _this.getModuleCount() * cellSize + margin * 2;
+      var min = margin;
+      var max = size - margin;
+
+      var y, x, r1, r2, p;
+
+      var blocks = {
+        '██': '█',
+        '█ ': '▀',
+        ' █': '▄',
+        '  ': ' '
+      };
+
+      var blocksLastLineNoMargin = {
+        '██': '▀',
+        '█ ': '▀',
+        ' █': ' ',
+        '  ': ' '
+      };
+
+      var ascii = '';
+      for (y = 0; y < size; y += 2) {
+        r1 = Math.floor((y - min) / cellSize);
+        r2 = Math.floor((y + 1 - min) / cellSize);
+        for (x = 0; x < size; x += 1) {
+          p = '█';
+
+          if (min <= x && x < max && min <= y && y < max && _this.isDark(r1, Math.floor((x - min) / cellSize))) {
+            p = ' ';
+          }
+
+          if (min <= x && x < max && min <= y+1 && y+1 < max && _this.isDark(r2, Math.floor((x - min) / cellSize))) {
+            p += ' ';
+          }
+          else {
+            p += '█';
+          }
+
+          // Output 2 characters per pixel, to create full square. 1 character per pixels gives only half width of square.
+          ascii += (margin < 1 && y+1 >= max) ? blocksLastLineNoMargin[p] : blocks[p];
+        }
+
+        ascii += '\n';
+      }
+
+      if (size % 2 && margin > 0) {
+        return ascii.substring(0, ascii.length - size - 1) + Array(size+1).join('▀');
+      }
+
+      return ascii.substring(0, ascii.length-1);
+    };
+
+    _this.createASCII = function(cellSize, margin) {
+      cellSize = cellSize || 1;
+
+      if (cellSize < 2) {
+        return _createHalfASCII(margin);
+      }
+
+      cellSize -= 1;
+      margin = (typeof margin == 'undefined')? cellSize * 2 : margin;
+
+      var size = _this.getModuleCount() * cellSize + margin * 2;
+      var min = margin;
+      var max = size - margin;
+
+      var y, x, r, p;
+
+      var white = Array(cellSize+1).join('██');
+      var black = Array(cellSize+1).join('  ');
+
+      var ascii = '';
+      var line = '';
+      for (y = 0; y < size; y += 1) {
+        r = Math.floor( (y - min) / cellSize);
+        line = '';
+        for (x = 0; x < size; x += 1) {
+          p = 1;
+
+          if (min <= x && x < max && min <= y && y < max && _this.isDark(r, Math.floor((x - min) / cellSize))) {
+            p = 0;
+          }
+
+          // Output 2 characters per pixel, to create full square. 1 character per pixels gives only half width of square.
+          line += p ? white : black;
+        }
+
+        for (r = 0; r < cellSize; r += 1) {
+          ascii += line + '\n';
+        }
+      }
+
+      return ascii.substring(0, ascii.length-1);
+    };
+
+    _this.renderTo2dContext = function(context, cellSize) {
+      cellSize = cellSize || 2;
+      var length = _this.getModuleCount();
+      for (var row = 0; row < length; row++) {
+        for (var col = 0; col < length; col++) {
+          context.fillStyle = _this.isDark(row, col) ? 'black' : 'white';
+          context.fillRect(col * cellSize, row * cellSize, cellSize, cellSize);
+        }
+      }
+    }
+
+    return _this;
+  };
+
+  //---------------------------------------------------------------------
+  // qrcode.stringToBytes
+  //---------------------------------------------------------------------
+
+  qrcode.stringToBytesFuncs = {
+    'default' : function(s) {
+      var bytes = [];
+      for (var i = 0; i < s.length; i += 1) {
+        var c = s.charCodeAt(i);
+        bytes.push(c & 0xff);
+      }
+      return bytes;
+    }
+  };
+
+  qrcode.stringToBytes = qrcode.stringToBytesFuncs['default'];
+
+  //---------------------------------------------------------------------
+  // qrcode.createStringToBytes
+  //---------------------------------------------------------------------
+
+  /**
+   * @param unicodeData base64 string of byte array.
+   * [16bit Unicode],[16bit Bytes], ...
+   * @param numChars
+   */
+  qrcode.createStringToBytes = function(unicodeData, numChars) {
+
+    // create conversion map.
+
+    var unicodeMap = function() {
+
+      var bin = base64DecodeInputStream(unicodeData);
+      var read = function() {
+        var b = bin.read();
+        if (b == -1) throw 'eof';
+        return b;
+      };
+
+      var count = 0;
+      var unicodeMap = {};
+      while (true) {
+        var b0 = bin.read();
+        if (b0 == -1) break;
+        var b1 = read();
+        var b2 = read();
+        var b3 = read();
+        var k = String.fromCharCode( (b0 << 8) | b1);
+        var v = (b2 << 8) | b3;
+        unicodeMap[k] = v;
+        count += 1;
+      }
+      if (count != numChars) {
+        throw count + ' != ' + numChars;
+      }
+
+      return unicodeMap;
+    }();
+
+    var unknownChar = '?'.charCodeAt(0);
+
+    return function(s) {
+      var bytes = [];
+      for (var i = 0; i < s.length; i += 1) {
+        var c = s.charCodeAt(i);
+        if (c < 128) {
+          bytes.push(c);
+        } else {
+          var b = unicodeMap[s.charAt(i)];
+          if (typeof b == 'number') {
+            if ( (b & 0xff) == b) {
+              // 1byte
+              bytes.push(b);
+            } else {
+              // 2bytes
+              bytes.push(b >>> 8);
+              bytes.push(b & 0xff);
+            }
+          } else {
+            bytes.push(unknownChar);
+          }
+        }
+      }
+      return bytes;
+    };
+  };
+
+  //---------------------------------------------------------------------
+  // QRMode
+  //---------------------------------------------------------------------
+
+  var QRMode = {
+    MODE_NUMBER :    1 << 0,
+    MODE_ALPHA_NUM : 1 << 1,
+    MODE_8BIT_BYTE : 1 << 2,
+    MODE_KANJI :     1 << 3
+  };
+
+  //---------------------------------------------------------------------
+  // QRErrorCorrectionLevel
+  //---------------------------------------------------------------------
+
+  var QRErrorCorrectionLevel = {
+    L : 1,
+    M : 0,
+    Q : 3,
+    H : 2
+  };
+
+  //---------------------------------------------------------------------
+  // QRMaskPattern
+  //---------------------------------------------------------------------
+
+  var QRMaskPattern = {
+    PATTERN000 : 0,
+    PATTERN001 : 1,
+    PATTERN010 : 2,
+    PATTERN011 : 3,
+    PATTERN100 : 4,
+    PATTERN101 : 5,
+    PATTERN110 : 6,
+    PATTERN111 : 7
+  };
+
+  //---------------------------------------------------------------------
+  // QRUtil
+  //---------------------------------------------------------------------
+
+  var QRUtil = function() {
+
+    var PATTERN_POSITION_TABLE = [
+      [],
+      [6, 18],
+      [6, 22],
+      [6, 26],
+      [6, 30],
+      [6, 34],
+      [6, 22, 38],
+      [6, 24, 42],
+      [6, 26, 46],
+      [6, 28, 50],
+      [6, 30, 54],
+      [6, 32, 58],
+      [6, 34, 62],
+      [6, 26, 46, 66],
+      [6, 26, 48, 70],
+      [6, 26, 50, 74],
+      [6, 30, 54, 78],
+      [6, 30, 56, 82],
+      [6, 30, 58, 86],
+      [6, 34, 62, 90],
+      [6, 28, 50, 72, 94],
+      [6, 26, 50, 74, 98],
+      [6, 30, 54, 78, 102],
+      [6, 28, 54, 80, 106],
+      [6, 32, 58, 84, 110],
+      [6, 30, 58, 86, 114],
+      [6, 34, 62, 90, 118],
+      [6, 26, 50, 74, 98, 122],
+      [6, 30, 54, 78, 102, 126],
+      [6, 26, 52, 78, 104, 130],
+      [6, 30, 56, 82, 108, 134],
+      [6, 34, 60, 86, 112, 138],
+      [6, 30, 58, 86, 114, 142],
+      [6, 34, 62, 90, 118, 146],
+      [6, 30, 54, 78, 102, 126, 150],
+      [6, 24, 50, 76, 102, 128, 154],
+      [6, 28, 54, 80, 106, 132, 158],
+      [6, 32, 58, 84, 110, 136, 162],
+      [6, 26, 54, 82, 110, 138, 166],
+      [6, 30, 58, 86, 114, 142, 170]
+    ];
+    var G15 = (1 << 10) | (1 << 8) | (1 << 5) | (1 << 4) | (1 << 2) | (1 << 1) | (1 << 0);
+    var G18 = (1 << 12) | (1 << 11) | (1 << 10) | (1 << 9) | (1 << 8) | (1 << 5) | (1 << 2) | (1 << 0);
+    var G15_MASK = (1 << 14) | (1 << 12) | (1 << 10) | (1 << 4) | (1 << 1);
+
+    var _this = {};
+
+    var getBCHDigit = function(data) {
+      var digit = 0;
+      while (data != 0) {
+        digit += 1;
+        data >>>= 1;
+      }
+      return digit;
+    };
+
+    _this.getBCHTypeInfo = function(data) {
+      var d = data << 10;
+      while (getBCHDigit(d) - getBCHDigit(G15) >= 0) {
+        d ^= (G15 << (getBCHDigit(d) - getBCHDigit(G15) ) );
+      }
+      return ( (data << 10) | d) ^ G15_MASK;
+    };
+
+    _this.getBCHTypeNumber = function(data) {
+      var d = data << 12;
+      while (getBCHDigit(d) - getBCHDigit(G18) >= 0) {
+        d ^= (G18 << (getBCHDigit(d) - getBCHDigit(G18) ) );
+      }
+      return (data << 12) | d;
+    };
+
+    _this.getPatternPosition = function(typeNumber) {
+      return PATTERN_POSITION_TABLE[typeNumber - 1];
+    };
+
+    _this.getMaskFunction = function(maskPattern) {
+
+      switch (maskPattern) {
+
+      case QRMaskPattern.PATTERN000 :
+        return function(i, j) { return (i + j) % 2 == 0; };
+      case QRMaskPattern.PATTERN001 :
+        return function(i, j) { return i % 2 == 0; };
+      case QRMaskPattern.PATTERN010 :
+        return function(i, j) { return j % 3 == 0; };
+      case QRMaskPattern.PATTERN011 :
+        return function(i, j) { return (i + j) % 3 == 0; };
+      case QRMaskPattern.PATTERN100 :
+        return function(i, j) { return (Math.floor(i / 2) + Math.floor(j / 3) ) % 2 == 0; };
+      case QRMaskPattern.PATTERN101 :
+        return function(i, j) { return (i * j) % 2 + (i * j) % 3 == 0; };
+      case QRMaskPattern.PATTERN110 :
+        return function(i, j) { return ( (i * j) % 2 + (i * j) % 3) % 2 == 0; };
+      case QRMaskPattern.PATTERN111 :
+        return function(i, j) { return ( (i * j) % 3 + (i + j) % 2) % 2 == 0; };
+
+      default :
+        throw 'bad maskPattern:' + maskPattern;
+      }
+    };
+
+    _this.getErrorCorrectPolynomial = function(errorCorrectLength) {
+      var a = qrPolynomial([1], 0);
+      for (var i = 0; i < errorCorrectLength; i += 1) {
+        a = a.multiply(qrPolynomial([1, QRMath.gexp(i)], 0) );
+      }
+      return a;
+    };
+
+    _this.getLengthInBits = function(mode, type) {
+
+      if (1 <= type && type < 10) {
+
+        // 1 - 9
+
+        switch(mode) {
+        case QRMode.MODE_NUMBER    : return 10;
+        case QRMode.MODE_ALPHA_NUM : return 9;
+        case QRMode.MODE_8BIT_BYTE : return 8;
+        case QRMode.MODE_KANJI     : return 8;
+        default :
+          throw 'mode:' + mode;
+        }
+
+      } else if (type < 27) {
+
+        // 10 - 26
+
+        switch(mode) {
+        case QRMode.MODE_NUMBER    : return 12;
+        case QRMode.MODE_ALPHA_NUM : return 11;
+        case QRMode.MODE_8BIT_BYTE : return 16;
+        case QRMode.MODE_KANJI     : return 10;
+        default :
+          throw 'mode:' + mode;
+        }
+
+      } else if (type < 41) {
+
+        // 27 - 40
+
+        switch(mode) {
+        case QRMode.MODE_NUMBER    : return 14;
+        case QRMode.MODE_ALPHA_NUM : return 13;
+        case QRMode.MODE_8BIT_BYTE : return 16;
+        case QRMode.MODE_KANJI     : return 12;
+        default :
+          throw 'mode:' + mode;
+        }
+
+      } else {
+        throw 'type:' + type;
+      }
+    };
+
+    _this.getLostPoint = function(qrcode) {
+
+      var moduleCount = qrcode.getModuleCount();
+
+      var lostPoint = 0;
+
+      // LEVEL1
+
+      for (var row = 0; row < moduleCount; row += 1) {
+        for (var col = 0; col < moduleCount; col += 1) {
+
+          var sameCount = 0;
+          var dark = qrcode.isDark(row, col);
+
+          for (var r = -1; r <= 1; r += 1) {
+
+            if (row + r < 0 || moduleCount <= row + r) {
+              continue;
+            }
+
+            for (var c = -1; c <= 1; c += 1) {
+
+              if (col + c < 0 || moduleCount <= col + c) {
+                continue;
+              }
+
+              if (r == 0 && c == 0) {
+                continue;
+              }
+
+              if (dark == qrcode.isDark(row + r, col + c) ) {
+                sameCount += 1;
+              }
+            }
+          }
+
+          if (sameCount > 5) {
+            lostPoint += (3 + sameCount - 5);
+          }
+        }
+      };
+
+      // LEVEL2
+
+      for (var row = 0; row < moduleCount - 1; row += 1) {
+        for (var col = 0; col < moduleCount - 1; col += 1) {
+          var count = 0;
+          if (qrcode.isDark(row, col) ) count += 1;
+          if (qrcode.isDark(row + 1, col) ) count += 1;
+          if (qrcode.isDark(row, col + 1) ) count += 1;
+          if (qrcode.isDark(row + 1, col + 1) ) count += 1;
+          if (count == 0 || count == 4) {
+            lostPoint += 3;
+          }
+        }
+      }
+
+      // LEVEL3
+
+      for (var row = 0; row < moduleCount; row += 1) {
+        for (var col = 0; col < moduleCount - 6; col += 1) {
+          if (qrcode.isDark(row, col)
+              && !qrcode.isDark(row, col + 1)
+              &&  qrcode.isDark(row, col + 2)
+              &&  qrcode.isDark(row, col + 3)
+              &&  qrcode.isDark(row, col + 4)
+              && !qrcode.isDark(row, col + 5)
+              &&  qrcode.isDark(row, col + 6) ) {
+            lostPoint += 40;
+          }
+        }
+      }
+
+      for (var col = 0; col < moduleCount; col += 1) {
+        for (var row = 0; row < moduleCount - 6; row += 1) {
+          if (qrcode.isDark(row, col)
+              && !qrcode.isDark(row + 1, col)
+              &&  qrcode.isDark(row + 2, col)
+              &&  qrcode.isDark(row + 3, col)
+              &&  qrcode.isDark(row + 4, col)
+              && !qrcode.isDark(row + 5, col)
+              &&  qrcode.isDark(row + 6, col) ) {
+            lostPoint += 40;
+          }
+        }
+      }
+
+      // LEVEL4
+
+      var darkCount = 0;
+
+      for (var col = 0; col < moduleCount; col += 1) {
+        for (var row = 0; row < moduleCount; row += 1) {
+          if (qrcode.isDark(row, col) ) {
+            darkCount += 1;
+          }
+        }
+      }
+
+      var ratio = Math.abs(100 * darkCount / moduleCount / moduleCount - 50) / 5;
+      lostPoint += ratio * 10;
+
+      return lostPoint;
+    };
+
+    return _this;
+  }();
+
+  //---------------------------------------------------------------------
+  // QRMath
+  //---------------------------------------------------------------------
+
+  var QRMath = function() {
+
+    var EXP_TABLE = new Array(256);
+    var LOG_TABLE = new Array(256);
+
+    // initialize tables
+    for (var i = 0; i < 8; i += 1) {
+      EXP_TABLE[i] = 1 << i;
+    }
+    for (var i = 8; i < 256; i += 1) {
+      EXP_TABLE[i] = EXP_TABLE[i - 4]
+        ^ EXP_TABLE[i - 5]
+        ^ EXP_TABLE[i - 6]
+        ^ EXP_TABLE[i - 8];
+    }
+    for (var i = 0; i < 255; i += 1) {
+      LOG_TABLE[EXP_TABLE[i] ] = i;
+    }
+
+    var _this = {};
+
+    _this.glog = function(n) {
+
+      if (n < 1) {
+        throw 'glog(' + n + ')';
+      }
+
+      return LOG_TABLE[n];
+    };
+
+    _this.gexp = function(n) {
+
+      while (n < 0) {
+        n += 255;
+      }
+
+      while (n >= 256) {
+        n -= 255;
+      }
+
+      return EXP_TABLE[n];
+    };
+
+    return _this;
+  }();
+
+  //---------------------------------------------------------------------
+  // qrPolynomial
+  //---------------------------------------------------------------------
+
+  function qrPolynomial(num, shift) {
+
+    if (typeof num.length == 'undefined') {
+      throw num.length + '/' + shift;
+    }
+
+    var _num = function() {
+      var offset = 0;
+      while (offset < num.length && num[offset] == 0) {
+        offset += 1;
+      }
+      var _num = new Array(num.length - offset + shift);
+      for (var i = 0; i < num.length - offset; i += 1) {
+        _num[i] = num[i + offset];
+      }
+      return _num;
+    }();
+
+    var _this = {};
+
+    _this.getAt = function(index) {
+      return _num[index];
+    };
+
+    _this.getLength = function() {
+      return _num.length;
+    };
+
+    _this.multiply = function(e) {
+
+      var num = new Array(_this.getLength() + e.getLength() - 1);
+
+      for (var i = 0; i < _this.getLength(); i += 1) {
+        for (var j = 0; j < e.getLength(); j += 1) {
+          num[i + j] ^= QRMath.gexp(QRMath.glog(_this.getAt(i) ) + QRMath.glog(e.getAt(j) ) );
+        }
+      }
+
+      return qrPolynomial(num, 0);
+    };
+
+    _this.mod = function(e) {
+
+      if (_this.getLength() - e.getLength() < 0) {
+        return _this;
+      }
+
+      var ratio = QRMath.glog(_this.getAt(0) ) - QRMath.glog(e.getAt(0) );
+
+      var num = new Array(_this.getLength() );
+      for (var i = 0; i < _this.getLength(); i += 1) {
+        num[i] = _this.getAt(i);
+      }
+
+      for (var i = 0; i < e.getLength(); i += 1) {
+        num[i] ^= QRMath.gexp(QRMath.glog(e.getAt(i) ) + ratio);
+      }
+
+      // recursive call
+      return qrPolynomial(num, 0).mod(e);
+    };
+
+    return _this;
+  };
+
+  //---------------------------------------------------------------------
+  // QRRSBlock
+  //---------------------------------------------------------------------
+
+  var QRRSBlock = function() {
+
+    var RS_BLOCK_TABLE = [
+
+      // L
+      // M
+      // Q
+      // H
+
+      // 1
+      [1, 26, 19],
+      [1, 26, 16],
+      [1, 26, 13],
+      [1, 26, 9],
+
+      // 2
+      [1, 44, 34],
+      [1, 44, 28],
+      [1, 44, 22],
+      [1, 44, 16],
+
+      // 3
+      [1, 70, 55],
+      [1, 70, 44],
+      [2, 35, 17],
+      [2, 35, 13],
+
+      // 4
+      [1, 100, 80],
+      [2, 50, 32],
+      [2, 50, 24],
+      [4, 25, 9],
+
+      // 5
+      [1, 134, 108],
+      [2, 67, 43],
+      [2, 33, 15, 2, 34, 16],
+      [2, 33, 11, 2, 34, 12],
+
+      // 6
+      [2, 86, 68],
+      [4, 43, 27],
+      [4, 43, 19],
+      [4, 43, 15],
+
+      // 7
+      [2, 98, 78],
+      [4, 49, 31],
+      [2, 32, 14, 4, 33, 15],
+      [4, 39, 13, 1, 40, 14],
+
+      // 8
+      [2, 121, 97],
+      [2, 60, 38, 2, 61, 39],
+      [4, 40, 18, 2, 41, 19],
+      [4, 40, 14, 2, 41, 15],
+
+      // 9
+      [2, 146, 116],
+      [3, 58, 36, 2, 59, 37],
+      [4, 36, 16, 4, 37, 17],
+      [4, 36, 12, 4, 37, 13],
+
+      // 10
+      [2, 86, 68, 2, 87, 69],
+      [4, 69, 43, 1, 70, 44],
+      [6, 43, 19, 2, 44, 20],
+      [6, 43, 15, 2, 44, 16],
+
+      // 11
+      [4, 101, 81],
+      [1, 80, 50, 4, 81, 51],
+      [4, 50, 22, 4, 51, 23],
+      [3, 36, 12, 8, 37, 13],
+
+      // 12
+      [2, 116, 92, 2, 117, 93],
+      [6, 58, 36, 2, 59, 37],
+      [4, 46, 20, 6, 47, 21],
+      [7, 42, 14, 4, 43, 15],
+
+      // 13
+      [4, 133, 107],
+      [8, 59, 37, 1, 60, 38],
+      [8, 44, 20, 4, 45, 21],
+      [12, 33, 11, 4, 34, 12],
+
+      // 14
+      [3, 145, 115, 1, 146, 116],
+      [4, 64, 40, 5, 65, 41],
+      [11, 36, 16, 5, 37, 17],
+      [11, 36, 12, 5, 37, 13],
+
+      // 15
+      [5, 109, 87, 1, 110, 88],
+      [5, 65, 41, 5, 66, 42],
+      [5, 54, 24, 7, 55, 25],
+      [11, 36, 12, 7, 37, 13],
+
+      // 16
+      [5, 122, 98, 1, 123, 99],
+      [7, 73, 45, 3, 74, 46],
+      [15, 43, 19, 2, 44, 20],
+      [3, 45, 15, 13, 46, 16],
+
+      // 17
+      [1, 135, 107, 5, 136, 108],
+      [10, 74, 46, 1, 75, 47],
+      [1, 50, 22, 15, 51, 23],
+      [2, 42, 14, 17, 43, 15],
+
+      // 18
+      [5, 150, 120, 1, 151, 121],
+      [9, 69, 43, 4, 70, 44],
+      [17, 50, 22, 1, 51, 23],
+      [2, 42, 14, 19, 43, 15],
+
+      // 19
+      [3, 141, 113, 4, 142, 114],
+      [3, 70, 44, 11, 71, 45],
+      [17, 47, 21, 4, 48, 22],
+      [9, 39, 13, 16, 40, 14],
+
+      // 20
+      [3, 135, 107, 5, 136, 108],
+      [3, 67, 41, 13, 68, 42],
+      [15, 54, 24, 5, 55, 25],
+      [15, 43, 15, 10, 44, 16],
+
+      // 21
+      [4, 144, 116, 4, 145, 117],
+      [17, 68, 42],
+      [17, 50, 22, 6, 51, 23],
+      [19, 46, 16, 6, 47, 17],
+
+      // 22
+      [2, 139, 111, 7, 140, 112],
+      [17, 74, 46],
+      [7, 54, 24, 16, 55, 25],
+      [34, 37, 13],
+
+      // 23
+      [4, 151, 121, 5, 152, 122],
+      [4, 75, 47, 14, 76, 48],
+      [11, 54, 24, 14, 55, 25],
+      [16, 45, 15, 14, 46, 16],
+
+      // 24
+      [6, 147, 117, 4, 148, 118],
+      [6, 73, 45, 14, 74, 46],
+      [11, 54, 24, 16, 55, 25],
+      [30, 46, 16, 2, 47, 17],
+
+      // 25
+      [8, 132, 106, 4, 133, 107],
+      [8, 75, 47, 13, 76, 48],
+      [7, 54, 24, 22, 55, 25],
+      [22, 45, 15, 13, 46, 16],
+
+      // 26
+      [10, 142, 114, 2, 143, 115],
+      [19, 74, 46, 4, 75, 47],
+      [28, 50, 22, 6, 51, 23],
+      [33, 46, 16, 4, 47, 17],
+
+      // 27
+      [8, 152, 122, 4, 153, 123],
+      [22, 73, 45, 3, 74, 46],
+      [8, 53, 23, 26, 54, 24],
+      [12, 45, 15, 28, 46, 16],
+
+      // 28
+      [3, 147, 117, 10, 148, 118],
+      [3, 73, 45, 23, 74, 46],
+      [4, 54, 24, 31, 55, 25],
+      [11, 45, 15, 31, 46, 16],
+
+      // 29
+      [7, 146, 116, 7, 147, 117],
+      [21, 73, 45, 7, 74, 46],
+      [1, 53, 23, 37, 54, 24],
+      [19, 45, 15, 26, 46, 16],
+
+      // 30
+      [5, 145, 115, 10, 146, 116],
+      [19, 75, 47, 10, 76, 48],
+      [15, 54, 24, 25, 55, 25],
+      [23, 45, 15, 25, 46, 16],
+
+      // 31
+      [13, 145, 115, 3, 146, 116],
+      [2, 74, 46, 29, 75, 47],
+      [42, 54, 24, 1, 55, 25],
+      [23, 45, 15, 28, 46, 16],
+
+      // 32
+      [17, 145, 115],
+      [10, 74, 46, 23, 75, 47],
+      [10, 54, 24, 35, 55, 25],
+      [19, 45, 15, 35, 46, 16],
+
+      // 33
+      [17, 145, 115, 1, 146, 116],
+      [14, 74, 46, 21, 75, 47],
+      [29, 54, 24, 19, 55, 25],
+      [11, 45, 15, 46, 46, 16],
+
+      // 34
+      [13, 145, 115, 6, 146, 116],
+      [14, 74, 46, 23, 75, 47],
+      [44, 54, 24, 7, 55, 25],
+      [59, 46, 16, 1, 47, 17],
+
+      // 35
+      [12, 151, 121, 7, 152, 122],
+      [12, 75, 47, 26, 76, 48],
+      [39, 54, 24, 14, 55, 25],
+      [22, 45, 15, 41, 46, 16],
+
+      // 36
+      [6, 151, 121, 14, 152, 122],
+      [6, 75, 47, 34, 76, 48],
+      [46, 54, 24, 10, 55, 25],
+      [2, 45, 15, 64, 46, 16],
+
+      // 37
+      [17, 152, 122, 4, 153, 123],
+      [29, 74, 46, 14, 75, 47],
+      [49, 54, 24, 10, 55, 25],
+      [24, 45, 15, 46, 46, 16],
+
+      // 38
+      [4, 152, 122, 18, 153, 123],
+      [13, 74, 46, 32, 75, 47],
+      [48, 54, 24, 14, 55, 25],
+      [42, 45, 15, 32, 46, 16],
+
+      // 39
+      [20, 147, 117, 4, 148, 118],
+      [40, 75, 47, 7, 76, 48],
+      [43, 54, 24, 22, 55, 25],
+      [10, 45, 15, 67, 46, 16],
+
+      // 40
+      [19, 148, 118, 6, 149, 119],
+      [18, 75, 47, 31, 76, 48],
+      [34, 54, 24, 34, 55, 25],
+      [20, 45, 15, 61, 46, 16]
+    ];
+
+    var qrRSBlock = function(totalCount, dataCount) {
+      var _this = {};
+      _this.totalCount = totalCount;
+      _this.dataCount = dataCount;
+      return _this;
+    };
+
+    var _this = {};
+
+    var getRsBlockTable = function(typeNumber, errorCorrectionLevel) {
+
+      switch(errorCorrectionLevel) {
+      case QRErrorCorrectionLevel.L :
+        return RS_BLOCK_TABLE[(typeNumber - 1) * 4 + 0];
+      case QRErrorCorrectionLevel.M :
+        return RS_BLOCK_TABLE[(typeNumber - 1) * 4 + 1];
+      case QRErrorCorrectionLevel.Q :
+        return RS_BLOCK_TABLE[(typeNumber - 1) * 4 + 2];
+      case QRErrorCorrectionLevel.H :
+        return RS_BLOCK_TABLE[(typeNumber - 1) * 4 + 3];
+      default :
+        return undefined;
+      }
+    };
+
+    _this.getRSBlocks = function(typeNumber, errorCorrectionLevel) {
+
+      var rsBlock = getRsBlockTable(typeNumber, errorCorrectionLevel);
+
+      if (typeof rsBlock == 'undefined') {
+        throw 'bad rs block @ typeNumber:' + typeNumber +
+            '/errorCorrectionLevel:' + errorCorrectionLevel;
+      }
+
+      var length = rsBlock.length / 3;
+
+      var list = [];
+
+      for (var i = 0; i < length; i += 1) {
+
+        var count = rsBlock[i * 3 + 0];
+        var totalCount = rsBlock[i * 3 + 1];
+        var dataCount = rsBlock[i * 3 + 2];
+
+        for (var j = 0; j < count; j += 1) {
+          list.push(qrRSBlock(totalCount, dataCount) );
+        }
+      }
+
+      return list;
+    };
+
+    return _this;
+  }();
+
+  //---------------------------------------------------------------------
+  // qrBitBuffer
+  //---------------------------------------------------------------------
+
+  var qrBitBuffer = function() {
+
+    var _buffer = [];
+    var _length = 0;
+
+    var _this = {};
+
+    _this.getBuffer = function() {
+      return _buffer;
+    };
+
+    _this.getAt = function(index) {
+      var bufIndex = Math.floor(index / 8);
+      return ( (_buffer[bufIndex] >>> (7 - index % 8) ) & 1) == 1;
+    };
+
+    _this.put = function(num, length) {
+      for (var i = 0; i < length; i += 1) {
+        _this.putBit( ( (num >>> (length - i - 1) ) & 1) == 1);
+      }
+    };
+
+    _this.getLengthInBits = function() {
+      return _length;
+    };
+
+    _this.putBit = function(bit) {
+
+      var bufIndex = Math.floor(_length / 8);
+      if (_buffer.length <= bufIndex) {
+        _buffer.push(0);
+      }
+
+      if (bit) {
+        _buffer[bufIndex] |= (0x80 >>> (_length % 8) );
+      }
+
+      _length += 1;
+    };
+
+    return _this;
+  };
+
+  //---------------------------------------------------------------------
+  // qrNumber
+  //---------------------------------------------------------------------
+
+  var qrNumber = function(data) {
+
+    var _mode = QRMode.MODE_NUMBER;
+    var _data = data;
+
+    var _this = {};
+
+    _this.getMode = function() {
+      return _mode;
+    };
+
+    _this.getLength = function(buffer) {
+      return _data.length;
+    };
+
+    _this.write = function(buffer) {
+
+      var data = _data;
+
+      var i = 0;
+
+      while (i + 2 < data.length) {
+        buffer.put(strToNum(data.substring(i, i + 3) ), 10);
+        i += 3;
+      }
+
+      if (i < data.length) {
+        if (data.length - i == 1) {
+          buffer.put(strToNum(data.substring(i, i + 1) ), 4);
+        } else if (data.length - i == 2) {
+          buffer.put(strToNum(data.substring(i, i + 2) ), 7);
+        }
+      }
+    };
+
+    var strToNum = function(s) {
+      var num = 0;
+      for (var i = 0; i < s.length; i += 1) {
+        num = num * 10 + chatToNum(s.charAt(i) );
+      }
+      return num;
+    };
+
+    var chatToNum = function(c) {
+      if ('0' <= c && c <= '9') {
+        return c.charCodeAt(0) - '0'.charCodeAt(0);
+      }
+      throw 'illegal char :' + c;
+    };
+
+    return _this;
+  };
+
+  //---------------------------------------------------------------------
+  // qrAlphaNum
+  //---------------------------------------------------------------------
+
+  var qrAlphaNum = function(data) {
+
+    var _mode = QRMode.MODE_ALPHA_NUM;
+    var _data = data;
+
+    var _this = {};
+
+    _this.getMode = function() {
+      return _mode;
+    };
+
+    _this.getLength = function(buffer) {
+      return _data.length;
+    };
+
+    _this.write = function(buffer) {
+
+      var s = _data;
+
+      var i = 0;
+
+      while (i + 1 < s.length) {
+        buffer.put(
+          getCode(s.charAt(i) ) * 45 +
+          getCode(s.charAt(i + 1) ), 11);
+        i += 2;
+      }
+
+      if (i < s.length) {
+        buffer.put(getCode(s.charAt(i) ), 6);
+      }
+    };
+
+    var getCode = function(c) {
+
+      if ('0' <= c && c <= '9') {
+        return c.charCodeAt(0) - '0'.charCodeAt(0);
+      } else if ('A' <= c && c <= 'Z') {
+        return c.charCodeAt(0) - 'A'.charCodeAt(0) + 10;
+      } else {
+        switch (c) {
+        case ' ' : return 36;
+        case '$' : return 37;
+        case '%' : return 38;
+        case '*' : return 39;
+        case '+' : return 40;
+        case '-' : return 41;
+        case '.' : return 42;
+        case '/' : return 43;
+        case ':' : return 44;
+        default :
+          throw 'illegal char :' + c;
+        }
+      }
+    };
+
+    return _this;
+  };
+
+  //---------------------------------------------------------------------
+  // qr8BitByte
+  //---------------------------------------------------------------------
+
+  var qr8BitByte = function(data) {
+
+    var _mode = QRMode.MODE_8BIT_BYTE;
+    var _data = data;
+    var _bytes = qrcode.stringToBytes(data);
+
+    var _this = {};
+
+    _this.getMode = function() {
+      return _mode;
+    };
+
+    _this.getLength = function(buffer) {
+      return _bytes.length;
+    };
+
+    _this.write = function(buffer) {
+      for (var i = 0; i < _bytes.length; i += 1) {
+        buffer.put(_bytes[i], 8);
+      }
+    };
+
+    return _this;
+  };
+
+  //---------------------------------------------------------------------
+  // qrKanji
+  //---------------------------------------------------------------------
+
+  var qrKanji = function(data) {
+
+    var _mode = QRMode.MODE_KANJI;
+    var _data = data;
+
+    var stringToBytes = qrcode.stringToBytesFuncs['SJIS'];
+    if (!stringToBytes) {
+      throw 'sjis not supported.';
+    }
+    !function(c, code) {
+      // self test for sjis support.
+      var test = stringToBytes(c);
+      if (test.length != 2 || ( (test[0] << 8) | test[1]) != code) {
+        throw 'sjis not supported.';
+      }
+    }('\u53cb', 0x9746);
+
+    var _bytes = stringToBytes(data);
+
+    var _this = {};
+
+    _this.getMode = function() {
+      return _mode;
+    };
+
+    _this.getLength = function(buffer) {
+      return ~~(_bytes.length / 2);
+    };
+
+    _this.write = function(buffer) {
+
+      var data = _bytes;
+
+      var i = 0;
+
+      while (i + 1 < data.length) {
+
+        var c = ( (0xff & data[i]) << 8) | (0xff & data[i + 1]);
+
+        if (0x8140 <= c && c <= 0x9FFC) {
+          c -= 0x8140;
+        } else if (0xE040 <= c && c <= 0xEBBF) {
+          c -= 0xC140;
+        } else {
+          throw 'illegal char at ' + (i + 1) + '/' + c;
+        }
+
+        c = ( (c >>> 8) & 0xff) * 0xC0 + (c & 0xff);
+
+        buffer.put(c, 13);
+
+        i += 2;
+      }
+
+      if (i < data.length) {
+        throw 'illegal char at ' + (i + 1);
+      }
+    };
+
+    return _this;
+  };
+
+  //=====================================================================
+  // GIF Support etc.
+  //
+
+  //---------------------------------------------------------------------
+  // byteArrayOutputStream
+  //---------------------------------------------------------------------
+
+  var byteArrayOutputStream = function() {
+
+    var _bytes = [];
+
+    var _this = {};
+
+    _this.writeByte = function(b) {
+      _bytes.push(b & 0xff);
+    };
+
+    _this.writeShort = function(i) {
+      _this.writeByte(i);
+      _this.writeByte(i >>> 8);
+    };
+
+    _this.writeBytes = function(b, off, len) {
+      off = off || 0;
+      len = len || b.length;
+      for (var i = 0; i < len; i += 1) {
+        _this.writeByte(b[i + off]);
+      }
+    };
+
+    _this.writeString = function(s) {
+      for (var i = 0; i < s.length; i += 1) {
+        _this.writeByte(s.charCodeAt(i) );
+      }
+    };
+
+    _this.toByteArray = function() {
+      return _bytes;
+    };
+
+    _this.toString = function() {
+      var s = '';
+      s += '[';
+      for (var i = 0; i < _bytes.length; i += 1) {
+        if (i > 0) {
+          s += ',';
+        }
+        s += _bytes[i];
+      }
+      s += ']';
+      return s;
+    };
+
+    return _this;
+  };
+
+  //---------------------------------------------------------------------
+  // base64EncodeOutputStream
+  //---------------------------------------------------------------------
+
+  var base64EncodeOutputStream = function() {
+
+    var _buffer = 0;
+    var _buflen = 0;
+    var _length = 0;
+    var _base64 = '';
+
+    var _this = {};
+
+    var writeEncoded = function(b) {
+      _base64 += String.fromCharCode(encode(b & 0x3f) );
+    };
+
+    var encode = function(n) {
+      if (n < 0) {
+        // error.
+      } else if (n < 26) {
+        return 0x41 + n;
+      } else if (n < 52) {
+        return 0x61 + (n - 26);
+      } else if (n < 62) {
+        return 0x30 + (n - 52);
+      } else if (n == 62) {
+        return 0x2b;
+      } else if (n == 63) {
+        return 0x2f;
+      }
+      throw 'n:' + n;
+    };
+
+    _this.writeByte = function(n) {
+
+      _buffer = (_buffer << 8) | (n & 0xff);
+      _buflen += 8;
+      _length += 1;
+
+      while (_buflen >= 6) {
+        writeEncoded(_buffer >>> (_buflen - 6) );
+        _buflen -= 6;
+      }
+    };
+
+    _this.flush = function() {
+
+      if (_buflen > 0) {
+        writeEncoded(_buffer << (6 - _buflen) );
+        _buffer = 0;
+        _buflen = 0;
+      }
+
+      if (_length % 3 != 0) {
+        // padding
+        var padlen = 3 - _length % 3;
+        for (var i = 0; i < padlen; i += 1) {
+          _base64 += '=';
+        }
+      }
+    };
+
+    _this.toString = function() {
+      return _base64;
+    };
+
+    return _this;
+  };
+
+  //---------------------------------------------------------------------
+  // base64DecodeInputStream
+  //---------------------------------------------------------------------
+
+  var base64DecodeInputStream = function(str) {
+
+    var _str = str;
+    var _pos = 0;
+    var _buffer = 0;
+    var _buflen = 0;
+
+    var _this = {};
+
+    _this.read = function() {
+
+      while (_buflen < 8) {
+
+        if (_pos >= _str.length) {
+          if (_buflen == 0) {
+            return -1;
+          }
+          throw 'unexpected end of file./' + _buflen;
+        }
+
+        var c = _str.charAt(_pos);
+        _pos += 1;
+
+        if (c == '=') {
+          _buflen = 0;
+          return -1;
+        } else if (c.match(/^\s$/) ) {
+          // ignore if whitespace.
+          continue;
+        }
+
+        _buffer = (_buffer << 6) | decode(c.charCodeAt(0) );
+        _buflen += 6;
+      }
+
+      var n = (_buffer >>> (_buflen - 8) ) & 0xff;
+      _buflen -= 8;
+      return n;
+    };
+
+    var decode = function(c) {
+      if (0x41 <= c && c <= 0x5a) {
+        return c - 0x41;
+      } else if (0x61 <= c && c <= 0x7a) {
+        return c - 0x61 + 26;
+      } else if (0x30 <= c && c <= 0x39) {
+        return c - 0x30 + 52;
+      } else if (c == 0x2b) {
+        return 62;
+      } else if (c == 0x2f) {
+        return 63;
+      } else {
+        throw 'c:' + c;
+      }
+    };
+
+    return _this;
+  };
+
+  //---------------------------------------------------------------------
+  // gifImage (B/W)
+  //---------------------------------------------------------------------
+
+  var gifImage = function(width, height) {
+
+    var _width = width;
+    var _height = height;
+    var _data = new Array(width * height);
+
+    var _this = {};
+
+    _this.setPixel = function(x, y, pixel) {
+      _data[y * _width + x] = pixel;
+    };
+
+    _this.write = function(out) {
+
+      //---------------------------------
+      // GIF Signature
+
+      out.writeString('GIF87a');
+
+      //---------------------------------
+      // Screen Descriptor
+
+      out.writeShort(_width);
+      out.writeShort(_height);
+
+      out.writeByte(0x80); // 2bit
+      out.writeByte(0);
+      out.writeByte(0);
+
+      //---------------------------------
+      // Global Color Map
+
+      // black
+      out.writeByte(0x00);
+      out.writeByte(0x00);
+      out.writeByte(0x00);
+
+      // white
+      out.writeByte(0xff);
+      out.writeByte(0xff);
+      out.writeByte(0xff);
+
+      //---------------------------------
+      // Image Descriptor
+
+      out.writeString(',');
+      out.writeShort(0);
+      out.writeShort(0);
+      out.writeShort(_width);
+      out.writeShort(_height);
+      out.writeByte(0);
+
+      //---------------------------------
+      // Local Color Map
+
+      //---------------------------------
+      // Raster Data
+
+      var lzwMinCodeSize = 2;
+      var raster = getLZWRaster(lzwMinCodeSize);
+
+      out.writeByte(lzwMinCodeSize);
+
+      var offset = 0;
+
+      while (raster.length - offset > 255) {
+        out.writeByte(255);
+        out.writeBytes(raster, offset, 255);
+        offset += 255;
+      }
+
+      out.writeByte(raster.length - offset);
+      out.writeBytes(raster, offset, raster.length - offset);
+      out.writeByte(0x00);
+
+      //---------------------------------
+      // GIF Terminator
+      out.writeString(';');
+    };
+
+    var bitOutputStream = function(out) {
+
+      var _out = out;
+      var _bitLength = 0;
+      var _bitBuffer = 0;
+
+      var _this = {};
+
+      _this.write = function(data, length) {
+
+        if ( (data >>> length) != 0) {
+          throw 'length over';
+        }
+
+        while (_bitLength + length >= 8) {
+          _out.writeByte(0xff & ( (data << _bitLength) | _bitBuffer) );
+          length -= (8 - _bitLength);
+          data >>>= (8 - _bitLength);
+          _bitBuffer = 0;
+          _bitLength = 0;
+        }
+
+        _bitBuffer = (data << _bitLength) | _bitBuffer;
+        _bitLength = _bitLength + length;
+      };
+
+      _this.flush = function() {
+        if (_bitLength > 0) {
+          _out.writeByte(_bitBuffer);
+        }
+      };
+
+      return _this;
+    };
+
+    var getLZWRaster = function(lzwMinCodeSize) {
+
+      var clearCode = 1 << lzwMinCodeSize;
+      var endCode = (1 << lzwMinCodeSize) + 1;
+      var bitLength = lzwMinCodeSize + 1;
+
+      // Setup LZWTable
+      var table = lzwTable();
+
+      for (var i = 0; i < clearCode; i += 1) {
+        table.add(String.fromCharCode(i) );
+      }
+      table.add(String.fromCharCode(clearCode) );
+      table.add(String.fromCharCode(endCode) );
+
+      var byteOut = byteArrayOutputStream();
+      var bitOut = bitOutputStream(byteOut);
+
+      // clear code
+      bitOut.write(clearCode, bitLength);
+
+      var dataIndex = 0;
+
+      var s = String.fromCharCode(_data[dataIndex]);
+      dataIndex += 1;
+
+      while (dataIndex < _data.length) {
+
+        var c = String.fromCharCode(_data[dataIndex]);
+        dataIndex += 1;
+
+        if (table.contains(s + c) ) {
+
+          s = s + c;
+
+        } else {
+
+          bitOut.write(table.indexOf(s), bitLength);
+
+          if (table.size() < 0xfff) {
+
+            if (table.size() == (1 << bitLength) ) {
+              bitLength += 1;
+            }
+
+            table.add(s + c);
+          }
+
+          s = c;
+        }
+      }
+
+      bitOut.write(table.indexOf(s), bitLength);
+
+      // end code
+      bitOut.write(endCode, bitLength);
+
+      bitOut.flush();
+
+      return byteOut.toByteArray();
+    };
+
+    var lzwTable = function() {
+
+      var _map = {};
+      var _size = 0;
+
+      var _this = {};
+
+      _this.add = function(key) {
+        if (_this.contains(key) ) {
+          throw 'dup key:' + key;
+        }
+        _map[key] = _size;
+        _size += 1;
+      };
+
+      _this.size = function() {
+        return _size;
+      };
+
+      _this.indexOf = function(key) {
+        return _map[key];
+      };
+
+      _this.contains = function(key) {
+        return typeof _map[key] != 'undefined';
+      };
+
+      return _this;
+    };
+
+    return _this;
+  };
+
+  var createDataURL = function(width, height, getPixel) {
+    var gif = gifImage(width, height);
+    for (var y = 0; y < height; y += 1) {
+      for (var x = 0; x < width; x += 1) {
+        gif.setPixel(x, y, getPixel(x, y) );
+      }
+    }
+
+    var b = byteArrayOutputStream();
+    gif.write(b);
+
+    var base64 = base64EncodeOutputStream();
+    var bytes = b.toByteArray();
+    for (var i = 0; i < bytes.length; i += 1) {
+      base64.writeByte(bytes[i]);
+    }
+    base64.flush();
+
+    return 'data:image/gif;base64,' + base64;
+  };
+
+  //---------------------------------------------------------------------
+  // returns qrcode function.
+
+  return qrcode;
+}();
+
+// multibyte support
+!function() {
+
+  qrcode.stringToBytesFuncs['UTF-8'] = function(s) {
+    // http://stackoverflow.com/questions/18729405/how-to-convert-utf8-string-to-byte-array
+    function toUTF8Array(str) {
+      var utf8 = [];
+      for (var i=0; i < str.length; i++) {
+        var charcode = str.charCodeAt(i);
+        if (charcode < 0x80) utf8.push(charcode);
+        else if (charcode < 0x800) {
+          utf8.push(0xc0 | (charcode >> 6),
+              0x80 | (charcode & 0x3f));
+        }
+        else if (charcode < 0xd800 || charcode >= 0xe000) {
+          utf8.push(0xe0 | (charcode >> 12),
+              0x80 | ((charcode>>6) & 0x3f),
+              0x80 | (charcode & 0x3f));
+        }
+        // surrogate pair
+        else {
+          i++;
+          // UTF-16 encodes 0x10000-0x10FFFF by
+          // subtracting 0x10000 and splitting the
+          // 20 bits of 0x0-0xFFFFF into two halves
+          charcode = 0x10000 + (((charcode & 0x3ff)<<10)
+            | (str.charCodeAt(i) & 0x3ff));
+          utf8.push(0xf0 | (charcode >>18),
+              0x80 | ((charcode>>12) & 0x3f),
+              0x80 | ((charcode>>6) & 0x3f),
+              0x80 | (charcode & 0x3f));
+        }
+      }
+      return utf8;
+    }
+    return toUTF8Array(s);
+  };
+
+}();
+
+(function (factory) {
+  if (typeof define === 'function' && define.amd) {
+      define([], factory);
+  } else if (typeof exports === 'object') {
+      module.exports = factory();
+  }
+}(function () {
+    return qrcode;
+}));
+
+</script>
+
+<script>
+/* ===================== LOADER ===================== */
+window.addEventListener('load', ()=>{
+  setTimeout(()=>document.getElementById('loader').classList.add('hidden'), 1200);
+});
+
+/* ===================== SCROLL PROGRESS ===================== */
+const progressBar = document.getElementById('progress');
+function onScroll(){
+  const h = document.documentElement;
+  const pct = (h.scrollTop) / (h.scrollHeight - h.clientHeight) * 100;
+  progressBar.style.width = pct + '%';
+
+  const header = document.getElementById('siteHeader');
+  header.classList.toggle('solid', h.scrollTop > 60);
+}
+document.addEventListener('scroll', onScroll, {passive:true});
+
+/* ===================== NAV MOBILE ===================== */
+const burger = document.getElementById('burgerBtn');
+const mainNav = document.getElementById('mainNav');
+burger.addEventListener('click', ()=> mainNav.classList.toggle('open'));
+document.querySelectorAll('.nav-link').forEach(a=>a.addEventListener('click', ()=> mainNav.classList.remove('open')));
+
+/* ===================== REVEAL ON SCROLL ===================== */
+const io = new IntersectionObserver((entries)=>{
+  entries.forEach(e=>{ if(e.isIntersecting){ e.target.classList.add('in'); io.unobserve(e.target); } });
+}, {threshold:.18});
+document.querySelectorAll('.reveal').forEach(el=>io.observe(el));
+
+/* ===================== FLOATING PETALS ===================== */
+const petalHost = document.getElementById('petals');
+function spawnPetal(){
+  const p = document.createElement('div');
+  p.className='petal';
+  const size = 10 + Math.random()*14;
+  const isGold = Math.random() > .5;
+  p.innerHTML = `<svg width="${size}" height="${size}" viewBox="0 0 24 24"><path d="M12 2 C16 6 16 12 12 16 C8 12 8 6 12 2Z" fill="${isGold?'#C8A878':'#F5C6CB'}"/></svg>`;
+  p.style.left = Math.random()*100+'vw';
+  const duration = 9 + Math.random()*8;
+  const drift = (Math.random()*140-70);
+  p.style.transform = `translateY(-40px)`;
+  petalHost.appendChild(p);
+  p.animate([
+    {transform:`translate(0,-40px) rotate(0deg)`, opacity:0},
+    {transform:`translate(${drift*0.4}px, 40vh) rotate(180deg)`, opacity:.8, offset:.5},
+    {transform:`translate(${drift}px, 105vh) rotate(360deg)`, opacity:0}
+  ], {duration:duration*1000, easing:'ease-in-out'});
+  setTimeout(()=>p.remove(), duration*1000);
+}
+setInterval(spawnPetal, 900);
+for(let i=0;i<5;i++) setTimeout(spawnPetal, i*400);
+
+/* ===================== HERO PARTICLES ===================== */
+const heroParticles = document.getElementById('heroParticles');
+if(heroParticles){
+  for(let i=0;i<16;i++){
+    const s = document.createElement('div');
+    s.className='h-particle';
+    const size = 2 + Math.random()*4;
+    s.style.width = size+'px';
+    s.style.height = size+'px';
+    s.style.left = Math.random()*100+'%';
+    s.style.bottom = (Math.random()*40)+'%';
+    s.style.animationDuration = (8+Math.random()*10)+'s';
+    s.style.animationDelay = (Math.random()*10)+'s';
+    heroParticles.appendChild(s);
+  }
+}
+
+/* ===================== COUNTDOWN ===================== */
+const WEDDING_DATE = new Date('2026-07-26T12:30:00+05:30').getTime();
+function updateCountdown(){
+  const now = Date.now();
+  let diff = WEDDING_DATE - now;
+  if(diff < 0) diff = 0;
+  const days = Math.floor(diff/86400000);
+  const hours = Math.floor((diff%86400000)/3600000);
+  const mins = Math.floor((diff%3600000)/60000);
+  const secs = Math.floor((diff%60000)/1000);
+  const map = {days, hours, minutes:mins, seconds:secs};
+  document.querySelectorAll('[data-unit]').forEach(el=>{
+    const unit = el.getAttribute('data-unit');
+    el.textContent = String(map[unit]).padStart(2,'0');
+  });
+}
+updateCountdown();
+setInterval(updateCountdown, 1000);
+
+/* ===================== ADD TO CALENDAR ===================== */
+function buildICS(title, start, end, location){
+  const fmt = d => d.toISOString().replace(/[-:]/g,'').split('.')[0]+'Z';
+  return `BEGIN:VCALENDAR\nVERSION:2.0\nBEGIN:VEVENT\nSUMMARY:${title}\nDTSTART:${fmt(start)}\nDTEND:${fmt(end)}\nLOCATION:${location}\nDESCRIPTION:Join us to celebrate!\nEND:VEVENT\nEND:VCALENDAR`;
+}
+function downloadICS(title, start, end, location){
+  const ics = buildICS(title, start, end, location);
+  const blob = new Blob([ics], {type:'text/calendar'});
+  const url = URL.createObjectURL(blob);
+  const a = document.createElement('a');
+  a.href = url; a.download = title.replace(/\s+/g,'-')+'.ics'; a.click();
+  URL.revokeObjectURL(url);
+}
+document.getElementById('addCal1').addEventListener('click', ()=>{
+  downloadICS('Shafin & Minha - Wedding', new Date('2026-07-26T12:30:00+05:30'), new Date('2026-07-26T14:30:00+05:30'), 'Atland Convention Center, Ayikkarapedi');
+});
+
+/* ===================== TOAST ===================== */
+function showToast(msg){
+  const t = document.getElementById('toast');
+  t.textContent = msg;
+  t.classList.add('show');
+  setTimeout(()=>t.classList.remove('show'), 2600);
+}
+
+/* ===================== RSVP FORM ===================== */
+document.getElementById('rsvpForm').addEventListener('submit', function(e){
+  e.preventDefault();
+  const entry = {
+    name: document.getElementById('rName').value,
+    phone: document.getElementById('rPhone').value,
+    guests: document.getElementById('rGuests').value,
+    attend: this.querySelector('input[name=attend]:checked').value,
+    message: document.getElementById('rMessage').value,
+    ts: Date.now()
+  };
+  try{
+    const list = JSON.parse(localStorage.getItem('sm_rsvps')||'[]');
+    list.push(entry);
+    localStorage.setItem('sm_rsvps', JSON.stringify(list));
+  }catch(err){}
+  const msgEl = document.getElementById('rsvpMsg');
+  msgEl.style.display='block';
+  msgEl.textContent = entry.attend==='yes' ? "Thank you! We can't wait to celebrate with you 🤍" : "Thank you for letting us know — you'll be missed.";
+  this.reset();
+  if(entry.attend==='yes') launchConfetti();
+  showToast('RSVP received — thank you!');
+});
+
+/* ===================== SHARE / COPY / QR ===================== */
+// TODO: once this site is deployed (e.g. to Netlify), paste the live URL here.
+// Until then, the QR code and Share/Copy buttons will point to WhatsApp instead,
+// since a locally-opened file:// link can't be scanned or shared usefully.
+const SITE_URL = "";
+const WHATSAPP_NUMBER = "919074988924"; // +91 90749 88924
+const isLiveUrl = window.location.protocol.indexOf('http') === 0;
+const pageUrl = SITE_URL || (isLiveUrl ? window.location.href : `https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent("Hi! I'd love to know more about Shafin & Minha's wedding on 26 July 2026.")}`);
+try{
+  const qr = qrcode(0, 'M');
+  qr.addData(pageUrl);
+  qr.make();
+  document.getElementById('qrHolder').innerHTML = qr.createSvgTag({cellSize:4, margin:2, scalable:true});
+}catch(err){
+  document.getElementById('qrHolder').innerHTML = '<span style="font-size:10px;color:#999;">QR unavailable</span>';
+}
+
+document.getElementById('shareBtn').addEventListener('click', async ()=>{
+  if(navigator.share){
+    try{ await navigator.share({title:'Shafin & Minha - Save The Date', text:'Join us as we begin our forever', url:pageUrl}); }catch(err){}
+  } else {
+    navigator.clipboard.writeText(pageUrl);
+    showToast('Link copied to clipboard!');
+  }
+});
+document.getElementById('copyBtn').addEventListener('click', ()=>{
+  navigator.clipboard.writeText(pageUrl);
+  showToast('Invitation link copied!');
+});
+document.getElementById('waRsvp').href = `https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent("I'd love to RSVP for Shafin & Minha's wedding on 26 July 2026")}`;
+document.getElementById('footWhatsapp').href = `https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent("Congratulations Shafin & Minha!")}`;
+
+/* ===================== MUSIC TOGGLE ===================== */
+const musicBtn = document.getElementById('musicBtn');
+const audio = document.getElementById('bgAudio');
+let playing = false;
+musicBtn.addEventListener('click', ()=>{
+  playing = !playing;
+  musicBtn.classList.toggle('playing', playing);
+  musicBtn.querySelector('.fu-tooltip').textContent = playing ? 'Pause Music' : 'Play Music';
+  if(playing){ audio.play().catch(()=>{ showToast('Add your music file at audio/bg-music.mp3'); }); }
+  else audio.pause();
+});
+
+/* ===================== CONFETTI ===================== */
+const canvas = document.getElementById('confetti-canvas');
+const ctx = canvas.getContext('2d');
+function resizeCanvas(){ canvas.width = window.innerWidth; canvas.height = window.innerHeight; }
+resizeCanvas();
+window.addEventListener('resize', resizeCanvas);
+function launchConfetti(){
+  const colors = ['#B39459','#C8A878','#F5C6CB','#B86BA9','#87497A'];
+  const pieces = Array.from({length:130}, ()=>({
+    x: Math.random()*canvas.width,
+    y: -20,
+    vx: (Math.random()-.5)*4,
+    vy: 2+Math.random()*4,
+    size: 4+Math.random()*6,
+    color: colors[Math.floor(Math.random()*colors.length)],
+    rot: Math.random()*360,
+    vr: (Math.random()-.5)*10
+  }));
+  let frame = 0;
+  function tick(){
+    ctx.clearRect(0,0,canvas.width,canvas.height);
+    frame++;
+    let alive = false;
+    pieces.forEach(p=>{
+      if(p.y > canvas.height+20) return;
+      alive = true;
+      p.x += p.vx; p.y += p.vy; p.rot += p.vr;
+      ctx.save();
+      ctx.translate(p.x,p.y);
+      ctx.rotate(p.rot*Math.PI/180);
+      ctx.fillStyle = p.color;
+      ctx.fillRect(-p.size/2,-p.size/2,p.size,p.size);
+      ctx.restore();
+    });
+    if(alive && frame < 260) requestAnimationFrame(tick);
+    else ctx.clearRect(0,0,canvas.width,canvas.height);
+  }
+  tick();
+}
+
+onScroll();
+</script>
+</body>
+</html>
